@@ -1,0 +1,18 @@
+# Abaqira biology portfolio
+
+Static site: HTML + CSS + vanilla ES modules, no build step. Hosted on GitHub Pages from `main` / root.
+
+## Run
+- Serve locally: `python -m http.server 8080` in this folder, open http://localhost:8080 (ES modules need http, not file://).
+- Decoder self-test: http://localhost:8080/?test (see console).
+
+## Conventions
+- Arabic is default (`lang="ar" dir="rtl"`). Every visible string exists in both languages: inline `<span lang="ar">` + `<span lang="en">` for static text; `t({ar, en})` from `js/i18n.js` for JS text, re-rendered in `onLangChange`.
+- Logical CSS properties only (`margin-inline-start`, not `margin-left`). Graphs and chemical equations sit in `dir="ltr"` wrappers.
+- Each tool lives in `js/tools/<name>.js` + `css/tools/<name>.css`, exports `init(root)`, and touches nothing outside `#tool-<name>`.
+- Colours and type come from tokens in `css/style.css` `:root`. No new colours.
+- Respect `prefers-reduced-motion`. Tap targets ≥ 44px. Hover styles only inside `@media (hover: hover)`.
+- Never invent the students' experiment results; use the "سيُضاف لاحقاً / To be added" placeholder.
+
+## Docs
+`docs/SPEC.md` (design + i18n rules), `docs/PLAN.md` (tasks), `filemap.md` (file index — update when adding files).
