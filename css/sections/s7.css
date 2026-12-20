@@ -1,0 +1,96 @@
+/* Section s7 (thermoregulation) styles, scoped under #s7. */
+#s7 {
+  --s7-cold: #3f7fb3; /* same local cool blue the thermo tool uses: tokens have no "cold" */
+}
+
+/* ---------- Poster: two feedback loops ---------- */
+#s7 .s7-poster { display: grid; gap: 16px; align-items: start; }
+@media (min-width: 860px) {
+  #s7 .s7-poster { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 28px; }
+}
+#s7 .s7-loop { max-inline-size: 420px; margin-block: 0; inline-size: 100%; }
+
+#s7 .s7-loop svg { font-family: var(--font); }
+#s7 .s7-loop text { text-anchor: middle; }
+#s7 .s7-loop text[lang="ar"] { direction: rtl; unicode-bidi: embed; }
+
+#s7 .s7-track { fill: none; stroke-width: 3; stroke-dasharray: 2 7; stroke-linecap: round; }
+#s7 .s7-hot .s7-track { stroke: var(--coral); }
+#s7 .s7-cold .s7-track { stroke: var(--s7-cold); }
+#s7 .s7-hot .s7-arrows { fill: var(--coral); }
+#s7 .s7-cold .s7-arrows { fill: var(--s7-cold); }
+
+#s7 .s7-node { fill: var(--card); stroke-width: 1.5; }
+#s7 .s7-hot .s7-node { stroke: var(--coral); }
+#s7 .s7-cold .s7-node { stroke: var(--s7-cold); }
+#s7 .s7-hot .s7-node--ctrl { fill: var(--coral-soft); }
+#s7 .s7-cold .s7-node--ctrl { fill: color-mix(in srgb, var(--s7-cold) 14%, var(--card)); }
+
+#s7 .s7-nt { font-size: 11.5px; font-weight: 600; fill: var(--ink); }
+#s7 .s7-nd { font-size: 10.5px; fill: var(--ink); }
+#s7 .s7-nb { font-size: 13px; font-weight: 650; fill: var(--ink); }
+#s7 .s7-soft { fill: var(--ink-2); }
+#s7 .s7-strong { font-weight: 600; }
+
+#s7 .s7-mid { font-size: 17px; font-weight: 650; }
+#s7 .s7-hot .s7-mid { fill: var(--coral); }
+#s7 .s7-cold .s7-mid { fill: var(--s7-cold); }
+#s7 .s7-mid-sub { font-size: 10.5px; fill: var(--ink-2); }
+
+#s7 .s7-set circle { fill: var(--leaf); stroke: var(--card); stroke-width: 4; }
+#s7 .s7-set-num { font-size: 22px; font-weight: 700; fill: var(--card); font-variant-numeric: tabular-nums; }
+#s7 .s7-set-lbl { font-size: 9.5px; font-weight: 500; fill: var(--card); }
+
+#s7 .s7-poster-side { display: grid; gap: 4px; min-inline-size: 0; }
+#s7 .s7-side-title { font-size: 1.05rem; font-weight: 600; }
+#s7 .s7-eff th[scope="row"] { font-weight: 600; }
+#s7 .s7-eff .s7-th-hot { background: var(--coral-soft); }
+#s7 .s7-eff .s7-th-cold { background: color-mix(in srgb, var(--s7-cold) 16%, var(--card)); }
+
+/* ---------- Model chart ---------- */
+#s7 .s7-chart { max-inline-size: 560px; }
+#s7 .s7-chart svg { font-family: var(--font); }
+#s7 .s7-chart text[lang="ar"] { direction: rtl; unicode-bidi: embed; }
+#s7 .s7-grid line { stroke: var(--line); stroke-width: 1; }
+#s7 .s7-grid .s7-axis { stroke: var(--ink-2); }
+#s7 .s7-ticks text { font-size: 10px; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+#s7 .s7-band { fill: color-mix(in srgb, var(--sun) 30%, transparent); }
+#s7 .s7-human { stroke: var(--leaf); stroke-width: 2.5; stroke-linecap: round; }
+#s7 .s7-lizard { fill: none; stroke: var(--coral); stroke-width: 2.5; stroke-dasharray: 7 5; stroke-linecap: round; }
+#s7 .s7-lizard-pts circle { fill: var(--coral); stroke: var(--card); stroke-width: 2; }
+#s7 .s7-lbl text { font-size: 10.5px; font-weight: 600; fill: var(--ink); }
+#s7 .s7-axt { font-size: 10.5px; fill: var(--ink-2); }
+#s7 .s7-model { font-size: 10.5px; font-weight: 600; fill: var(--coral); }
+
+#s7 .s7-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  font-size: .85rem;
+  color: var(--ink);
+}
+#s7 .s7-legend li { display: inline-flex; align-items: center; gap: 8px; }
+#s7 .s7-key { inline-size: 22px; block-size: 10px; flex: none; border-radius: 3px; }
+#s7 .s7-key--human { block-size: 3px; background: var(--leaf); }
+#s7 .s7-key--camel { background: color-mix(in srgb, var(--sun) 30%, transparent); outline: 1px solid color-mix(in srgb, var(--sun) 60%, transparent); }
+#s7 .s7-key--lizard {
+  block-size: 3px;
+  background: repeating-linear-gradient(90deg, var(--coral) 0 7px, transparent 7px 11px);
+}
+
+#s7 .s7-cap { caption-side: top; text-align: start; font-weight: 600; color: var(--ink); padding-block-end: 6px; }
+
+/* ---------- Real-life tips ---------- */
+#s7 .s7-tips { margin-block-start: 8px; padding-inline-start: 1.2em; display: grid; gap: 4px; }
+
+/* Let the enrichment grid shrink to the viewport so wide tables scroll inside .table-scroll. */
+#s7 > .enrich, #s7 .enrich-grid > .field, #s7 .field dd { min-inline-size: 0; }
+#s7 .table-scroll { container-type: inline-size; }
+@container (max-width: 420px) {
+  #s7 .data-table { font-size: .85rem; }
+  #s7 .data-table :is(th, td) { padding: 8px 6px; }
+}

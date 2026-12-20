@@ -11,7 +11,7 @@ function fTemp(T) {
   return Math.max(0, 1 - ((T - 30) / 15) ** 2); // enzymes denature, 0 by 45 °C
 }
 const MAX_RAW = mLight(100) * mCO2(0.1) * fTemp(30);
-const rate = (L, C, T) => (100 * mLight(L) * mCO2(C) * fTemp(T)) / MAX_RAW;
+export const rate = (L, C, T) => (100 * mLight(L) * mCO2(C) * fTemp(T)) / MAX_RAW;
 
 function limiting(L, C, T) {
   if (T > 35) return 'hot';

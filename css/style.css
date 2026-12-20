@@ -404,8 +404,12 @@ h3 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; }
 }
 .enrich-grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0 28px;
 }
+/* Wide figures/tables must not stretch grid tracks past the phone viewport. */
+.field, .topic > *, .works > *, .enrich > * { min-inline-size: 0; }
+.field dd { overflow-wrap: anywhere; }
 @media (min-width: 700px) { .enrich-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .field {
   padding-block: 12px;
@@ -578,4 +582,132 @@ h3 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; }
     transition: opacity 400ms var(--ease-out), translate 400ms var(--ease-out);
   }
   .js .reveal:not(.in) { opacity: 0; translate: 0 12px; }
+}
+
+/* ---------- Shared achievement blocks (used by parts/sN.html) ---------- */
+.works { display: grid; gap: 16px; }
+.works-title, .learned h3 { margin-block-end: 4px; }
+.work {
+  display: grid;
+  gap: 10px;
+  min-inline-size: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: clamp(16px, 3vw, 28px);
+}
+.work-tag {
+  justify-self: start;
+  padding: 2px 12px;
+  background: var(--leaf-soft);
+  color: var(--leaf);
+  border-radius: var(--radius-pill);
+  font-size: .8rem;
+  font-weight: 600;
+}
+.work-title { font-size: 1.2rem; font-weight: 600; line-height: 1.4; }
+.work-desc { color: var(--ink-2); max-inline-size: 62ch; text-wrap: pretty; }
+
+.fig { display: grid; gap: 8px; margin-block: 12px; max-inline-size: 720px; margin-inline: auto; }
+.fig svg { inline-size: 100%; block-size: auto; }
+.fig figcaption { font-size: .85rem; color: var(--ink-2); text-align: center; text-wrap: pretty; }
+
+.table-scroll { overflow-x: auto; margin-block: 12px; }
+.data-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: .92rem;
+  color: var(--ink);
+  background: var(--card);
+}
+.data-table :is(th, td) {
+  padding: 8px 12px;
+  text-align: start;
+  border-block-end: 1px solid var(--line);
+  vertical-align: top;
+}
+.data-table thead th { background: var(--leaf-soft); font-weight: 600; }
+.data-table tbody tr:nth-child(even) { background: var(--paper); }
+.data-table :is(.num, td[data-num]) { font-variant-numeric: tabular-nums; text-align: end; white-space: nowrap; }
+
+.learned ul { list-style: none; display: grid; gap: 8px; margin-block-start: 8px; }
+.learned li { position: relative; padding-inline-start: 22px; }
+.learned li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 2px;
+  inset-block-start: .6em;
+  inline-size: 10px;
+  block-size: 10px;
+  background: var(--leaf);
+  border-radius: 0 50%; /* leaf */
+}
+
+.calc { display: grid; gap: 10px 16px; align-items: center; }
+@media (min-width: 560px) { .calc { grid-template-columns: max-content minmax(0, 1fr); } }
+.calc label { font-weight: 500; }
+.calc :is(input, select) {
+  min-block-size: 44px;
+  padding: 8px 12px;
+  font-size: max(16px, 1em);
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-inline-size: 0;
+}
+.calc output {
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  font-weight: 650;
+  color: var(--leaf);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.callout {
+  padding: 12px 16px;
+  background: var(--coral-soft);
+  border-inline-start: 4px solid var(--coral);
+  border-radius: 10px;
+  color: var(--ink);
+}
+
+/* ---------- Hero: school line + achievement record ---------- */
+.hero-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-block-start: 12px;
+  font-size: .9rem;
+  color: var(--ink-2);
+}
+@media (min-width: 640px) {
+  .hero-meta { flex-direction: row; flex-wrap: wrap; gap: 4px 10px; }
+  .hero-meta > span + span::before { content: "·"; margin-inline-end: 10px; }
+}
+
+.stats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-block-start: 10px;
+  max-inline-size: 760px;
+}
+.stats-title { margin-block-start: clamp(24px, 4vw, 36px); font-size: .8rem; font-weight: 600; color: var(--leaf); }
+.stat {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.stat:last-child:nth-child(odd) { grid-column: 1 / -1; } /* odd item count on 2 cols: last spans */
+.stat-num { font-size: clamp(1.8rem, 6vw, 2.4rem); font-weight: 700; line-height: 1.1; color: var(--leaf); font-variant-numeric: tabular-nums; }
+.stat-label { font-size: .85rem; color: var(--ink-2); line-height: 1.4; }
+@media (min-width: 760px) {
+  .stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .stat:last-child:nth-child(odd) { grid-column: auto; }
 }

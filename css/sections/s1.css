@@ -1,0 +1,239 @@
+/* Section s1 styles, scoped under #s1. Organelle tints match css/tools/organelles.css. */
+
+/* ---------- Flashcards ---------- */
+#s1 .fc-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(136px, 100%), 1fr));
+  gap: 10px;
+  margin-block-start: 6px;
+}
+#s1 .fc-grid li { display: grid; }
+
+#s1 .fc {
+  display: grid;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: start;
+  cursor: pointer;
+  perspective: 900px;
+  border-radius: var(--radius);
+  transition: scale 120ms var(--ease-out);
+}
+#s1 .fc:active { scale: .97; }
+#s1 .fc:focus-visible { border-radius: var(--radius); }
+
+#s1 .fc-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: rotate 420ms cubic-bezier(.77, 0, .175, 1);
+}
+#s1 .fc[aria-pressed="true"] .fc-inner { rotate: y 180deg; }
+
+#s1 .fc-face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 196px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+#s1 .fc-front {
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+#s1 .fc-back {
+  justify-content: space-between;
+  gap: 10px;
+  background: color-mix(in srgb, var(--leaf-soft) 55%, var(--card));
+  border-color: color-mix(in srgb, var(--leaf) 30%, var(--line));
+  rotate: y 180deg;
+}
+
+#s1 .fc-num {
+  align-self: flex-start;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+#s1 .fc-ico { inline-size: 64px; block-size: 64px; margin-block: auto 0; overflow: visible; }
+#s1 .fc-name { font-weight: 600; line-height: 1.4; margin-block-end: auto; text-wrap: balance; }
+/* small "turn me" corner mark */
+#s1 .fc-front::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 10px;
+  inset-inline-end: 10px;
+  inline-size: 10px;
+  block-size: 10px;
+  border-block-end: 2px solid var(--line);
+  border-inline-end: 2px solid var(--line);
+  border-end-end-radius: 3px;
+}
+#s1 .fc-front { position: relative; }
+
+#s1 .fc-fn { font-size: .9rem; line-height: 1.6; color: var(--ink); text-wrap: pretty; }
+#s1 .fc-where {
+  align-self: flex-start;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  font-size: .78rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+#s1 .fc-where--both { background: var(--card); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); }
+#s1 .fc-where--plant { background: var(--leaf); color: var(--card); }
+#s1 .fc-where--animal { background: var(--coral-soft); color: var(--ink); box-shadow: inset 0 0 0 1px var(--coral); }
+
+@media (hover: hover) and (pointer: fine) {
+  #s1 .fc:hover .fc-front { border-color: var(--leaf); }
+}
+
+/* Reduced motion: no turning, the faces cross-fade. */
+@media (prefers-reduced-motion: reduce) {
+  #s1 .fc-inner, #s1 .fc[aria-pressed="true"] .fc-inner { rotate: none; transition: none; }
+  #s1 .fc-back { rotate: none; }
+  #s1 .fc-face { transition: opacity 200ms ease; }
+  #s1 .fc-back, #s1 .fc[aria-pressed="true"] .fc-front { opacity: 0; }
+  #s1 .fc[aria-pressed="true"] .fc-back { opacity: 1; }
+  #s1 .fc { transition: none; }
+  #s1 .fc:active { scale: none; }
+}
+
+/* Mini organelle drawings */
+#s1 .fc-ico * { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#s1 .i-nuc { fill: color-mix(in srgb, var(--sun) 30%, var(--card)); stroke: color-mix(in srgb, var(--sun) 55%, var(--ink)); }
+#s1 .i-nucleolus { fill: color-mix(in srgb, var(--sun) 55%, var(--ink-2)); stroke: none; }
+#s1 .i-chrom { fill: none; stroke: color-mix(in srgb, var(--sun) 50%, var(--ink-2)); stroke-width: 1.5; }
+#s1 .i-mito, #s1 .c-mito { fill: color-mix(in srgb, var(--coral) 28%, var(--card)); stroke: color-mix(in srgb, var(--coral) 60%, var(--ink)); }
+#s1 .i-cristae, #s1 .c-cristae { fill: none; stroke: color-mix(in srgb, var(--coral) 70%, var(--ink)); stroke-width: 1.6; }
+#s1 .i-rer path { fill: none; stroke: color-mix(in srgb, var(--ink-2) 40%, var(--card)); stroke-width: 6; }
+#s1 .i-rer-dots path { fill: none; stroke: var(--ink-2); stroke-width: 3.4; stroke-dasharray: 0 7; }
+#s1 .i-ser path { fill: none; stroke: color-mix(in srgb, var(--leaf) 40%, var(--card)); stroke-width: 8; }
+#s1 .i-ser-in path { fill: none; stroke: var(--card); stroke-width: 2.5; }
+#s1 .i-golgi path, #s1 .c-golgi path { fill: none; stroke: color-mix(in srgb, var(--sun) 60%, var(--coral)); stroke-width: 5; }
+#s1 .i-vesicle, #s1 .c-vesicle circle { fill: color-mix(in srgb, var(--sun) 40%, var(--card)); stroke: color-mix(in srgb, var(--sun) 60%, var(--coral)); stroke-width: 1.6; }
+#s1 .i-ribo-l circle { fill: var(--ink-2); stroke: none; }
+#s1 .i-ribo-s circle { fill: color-mix(in srgb, var(--ink-2) 55%, var(--card)); stroke: none; }
+#s1 .i-lyso, #s1 .c-lyso { fill: color-mix(in srgb, var(--coral) 16%, var(--card)); stroke: color-mix(in srgb, var(--coral) 55%, var(--ink)); }
+#s1 .i-enzyme circle { fill: color-mix(in srgb, var(--coral) 70%, var(--ink)); stroke: none; }
+#s1 .i-centri { fill: color-mix(in srgb, var(--ink-2) 22%, var(--card)); stroke: var(--ink-2); }
+#s1 .i-centri-ln { fill: none; stroke: var(--ink-2); stroke-width: 1 !important; opacity: .6; }
+#s1 .i-tail { fill: none; stroke: color-mix(in srgb, var(--ink-2) 60%, var(--card)); stroke-width: 1.2 !important; }
+#s1 .i-head circle { fill: var(--leaf); stroke: none; }
+#s1 .i-protein { fill: color-mix(in srgb, var(--coral) 35%, var(--card)); stroke: color-mix(in srgb, var(--coral) 60%, var(--ink)); }
+#s1 .i-cyto { fill: color-mix(in srgb, var(--sun) 14%, var(--card)); stroke: var(--leaf); }
+#s1 .i-speck circle { fill: color-mix(in srgb, var(--ink-2) 45%, var(--card)); stroke: none; }
+#s1 .i-wall { fill: color-mix(in srgb, var(--leaf-soft) 70%, var(--card)); stroke: color-mix(in srgb, var(--leaf) 55%, var(--leaf-soft)); stroke-width: 3 !important; }
+#s1 .i-mem { fill: color-mix(in srgb, var(--sun) 9%, var(--card)); stroke: var(--leaf); }
+#s1 .i-chloro, #s1 .c-chloro { fill: color-mix(in srgb, var(--leaf) 38%, var(--leaf-soft)); stroke: var(--leaf); }
+#s1 .i-grana { fill: color-mix(in srgb, var(--leaf) 75%, var(--ink)); stroke: none; }
+#s1 .i-cellbox { fill: color-mix(in srgb, var(--sun) 9%, var(--card)); stroke: var(--leaf); }
+#s1 .i-vac, #s1 .c-vac { fill: color-mix(in srgb, var(--leaf-soft) 70%, var(--card)); stroke: color-mix(in srgb, var(--leaf) 45%, var(--card)); }
+#s1 .i-wave, #s1 .c-wave { fill: none; stroke: color-mix(in srgb, var(--leaf) 45%, var(--card)); stroke-width: 1.6; }
+
+/* ---------- Enrichment steps ---------- */
+#s1 .s1-steps { padding-inline-start: 1.3em; display: grid; gap: 4px; }
+#s1 .s1-steps li::marker { color: var(--coral); font-weight: 600; }
+
+/* ---------- Poster: the cell as a city ---------- */
+#s1 .s1-poster {
+  max-inline-size: 760px;
+  padding: clamp(14px, 3vw, 24px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  gap: 14px;
+}
+#s1 .s1-poster-head { display: grid; gap: 2px; text-align: center; }
+#s1 .s1-poster-kicker { font-size: .78rem; font-weight: 600; color: var(--leaf); }
+#s1 .s1-poster-title { font-size: clamp(1.3rem, 4.5vw, 1.8rem); font-weight: 700; line-height: 1.25; color: var(--ink); text-wrap: balance; }
+
+#s1 .s1-city * { stroke-linecap: round; stroke-linejoin: round; }
+#s1 .c-wall { fill: color-mix(in srgb, var(--leaf-soft) 70%, var(--card)); stroke: color-mix(in srgb, var(--leaf) 55%, var(--leaf-soft)); stroke-width: 2; }
+#s1 .c-battle { fill: none; stroke: color-mix(in srgb, var(--leaf) 45%, var(--leaf-soft)); stroke-width: 5; stroke-dasharray: 8 7; stroke-linecap: butt; }
+#s1 .c-ground { fill: color-mix(in srgb, var(--sun) 10%, var(--card)); stroke: var(--leaf); stroke-width: 2.5; }
+#s1 .c-gate rect { fill: var(--sun); stroke: color-mix(in srgb, var(--sun) 50%, var(--ink)); stroke-width: 1.5; }
+#s1 .c-gate-post path { fill: none; stroke: color-mix(in srgb, var(--sun) 40%, var(--ink)); stroke-width: 2; }
+#s1 .c-road path { fill: none; stroke: color-mix(in srgb, var(--ink-2) 40%, var(--card)); stroke-width: 11; }
+#s1 .c-road-line path { fill: none; stroke: var(--card); stroke-width: 1.5; stroke-dasharray: 5 5; stroke-linecap: butt; }
+#s1 .c-ribo-row path { fill: none; stroke: var(--ink-2); stroke-width: 4; stroke-dasharray: 0 10; }
+#s1 .c-ribo circle { fill: var(--ink-2); }
+#s1 .c-nuc { fill: color-mix(in srgb, var(--sun) 30%, var(--card)); stroke: color-mix(in srgb, var(--sun) 55%, var(--ink)); stroke-width: 2; }
+#s1 .c-nuc-pores { fill: none; stroke: color-mix(in srgb, var(--sun) 55%, var(--ink)); stroke-width: 1.2; stroke-dasharray: 2 6; }
+#s1 .c-hall path { fill: none; stroke: color-mix(in srgb, var(--sun) 35%, var(--ink)); stroke-width: 2; }
+#s1 .c-hall .c-hall-roof { fill: color-mix(in srgb, var(--sun) 55%, var(--card)); }
+#s1 .c-mito { stroke-width: 2; }
+#s1 .c-bolt { fill: var(--sun); stroke: color-mix(in srgb, var(--sun) 40%, var(--ink)); stroke-width: 1.2; }
+#s1 .c-chloro { stroke-width: 2; }
+#s1 .c-panel { fill: color-mix(in srgb, var(--leaf) 75%, var(--ink)); stroke: color-mix(in srgb, var(--leaf-soft) 60%, var(--leaf)); stroke-width: 1; }
+#s1 .c-vac { stroke-width: 2; }
+#s1 .c-lyso { stroke-width: 2; }
+#s1 .c-envelope rect, #s1 .c-envelope path { fill: var(--card); stroke: color-mix(in srgb, var(--sun) 40%, var(--ink)); stroke-width: 1.5; }
+#s1 .c-recycle path { fill: none; stroke: color-mix(in srgb, var(--coral) 70%, var(--ink)); stroke-width: 2; }
+#s1 .c-pin circle { fill: var(--ink); stroke: var(--card); stroke-width: 2; }
+#s1 .c-pin text { fill: var(--card); font-size: 12px; font-weight: 700; text-anchor: middle; font-family: var(--font); }
+
+/* Poster key: number · city part · organelle */
+#s1 .s1-key {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+  gap: 8px;
+}
+#s1 .s1-key li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  align-items: center;
+  padding: 8px 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  line-height: 1.4;
+}
+#s1 .k-n {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  inline-size: 26px;
+  block-size: 26px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--card);
+  font-size: .78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+#s1 .k-city { font-weight: 600; color: var(--ink); font-size: .92rem; }
+#s1 .k-org { font-size: .82rem; color: var(--ink-2); }
+
+#s1 .data-table caption {
+  caption-side: top;
+  text-align: start;
+  font-weight: 600;
+  color: var(--ink);
+  margin-block-end: 8px;
+}
+#s1 .data-table tbody th { font-weight: 600; }
+
+/* Phones: bigger pins (the drawing shrinks to ~300px), tighter frame, two-column key. */
+@media (max-width: 560px) {
+  #s1 .s1-poster { padding: 10px; }
+  #s1 .c-pin circle { r: 15px; }
+  #s1 .c-pin text { font-size: 15px; }
+  #s1 .s1-key { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  #s1 .s1-key li { column-gap: 8px; padding: 6px 8px; }
+  #s1 .k-n { inline-size: 22px; block-size: 22px; font-size: .72rem; }
+  #s1 .k-city { font-size: .85rem; }
+  #s1 .k-org { font-size: .76rem; }
+}

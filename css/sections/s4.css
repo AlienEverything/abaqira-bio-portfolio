@@ -1,0 +1,149 @@
+/* Section s4 styles, scoped under #s4. */
+
+/* ---------- Poster: photosynthesis <-> respiration ---------- */
+#s4 .s4-poster { display: grid; gap: 20px; align-items: center; }
+@media (min-width: 820px) {
+  #s4 .s4-poster { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 32px; }
+}
+#s4 .s4-cycle { margin-block: 0; max-inline-size: 420px; inline-size: 100%; }
+
+#s4 .s4-t { font-family: var(--font); fill: var(--ink); }
+#s4 .s4-t--name { font-size: 17px; font-weight: 650; }
+#s4 .s4-t--sm { font-size: 13px; font-weight: 500; }
+#s4 .s4-t--muted { fill: var(--ink-2); }
+#s4 .s4-t--chem { font-size: 15px; font-weight: 600; }
+#s4 .s4-t--chip { font-size: 15px; font-weight: 600; fill: var(--coral); }
+#s4 .s4-t--chip-strong { font-size: 15px; font-weight: 700; fill: var(--card); }
+
+#s4 .s4-sun circle { fill: var(--sun); }
+#s4 .s4-rays { stroke: var(--sun); stroke-width: 3; stroke-linecap: round; fill: none; }
+
+#s4 .s4-chl-outer { fill: var(--leaf-soft); stroke: var(--leaf); stroke-width: 2.5; }
+#s4 .s4-chl-inner { fill: none; stroke: var(--leaf); stroke-width: 1.2; opacity: .55; }
+#s4 .s4-grana rect { fill: var(--leaf); stroke: var(--leaf-soft); stroke-width: 1.5; }
+#s4 .s4-lam { stroke: var(--leaf); stroke-width: 2; stroke-linecap: round; opacity: .6; }
+
+#s4 .s4-mito-outer { fill: var(--coral-soft); stroke: var(--coral); stroke-width: 2.5; }
+#s4 .s4-mito-inner { fill: color-mix(in srgb, var(--coral-soft) 60%, var(--card)); stroke: var(--coral); stroke-width: 1.5; }
+#s4 .s4-cristae { stroke: var(--coral); stroke-width: 7; stroke-linecap: round; fill: none; }
+#s4 .s4-cristae-in { stroke: var(--coral-soft); stroke-width: 2.5; stroke-linecap: round; fill: none; }
+
+#s4 .s4-arrow { fill: none; stroke-width: 3; stroke-linecap: round; }
+#s4 .s4-arrow--leaf { stroke: var(--leaf); }
+#s4 .s4-arrow--ink { stroke: var(--ink-2); }
+#s4 .s4-arrow--sun { stroke: var(--sun); }
+#s4 .s4-arrow--coral { stroke: var(--coral); }
+#s4 .s4-ah--leaf { fill: var(--leaf); }
+#s4 .s4-ah--ink { fill: var(--ink-2); }
+#s4 .s4-ah--sun { fill: var(--sun); }
+#s4 .s4-ah--coral { fill: var(--coral); }
+
+#s4 .s4-chip { stroke-width: 1.5; }
+#s4 .s4-chip--leaf { fill: var(--leaf-soft); stroke: var(--leaf); }
+#s4 .s4-chip--ink { fill: var(--card); stroke: var(--ink-2); }
+#s4 .s4-chip--atp { fill: var(--coral); stroke: var(--coral); }
+#s4 .s4-chip--heat { fill: var(--coral-soft); stroke: var(--coral); }
+
+/* Side notes: equations + key points */
+#s4 .s4-notes { display: grid; gap: 14px; min-inline-size: 0; }
+#s4 .s4-eq {
+  padding: 12px 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+#s4 .s4-eq-label { font-size: .85rem; font-weight: 600; }
+#s4 .s4-eq-label--leaf { color: var(--leaf); }
+#s4 .s4-eq-label--coral { color: var(--coral); }
+#s4 .s4-eq-line {
+  font-weight: 600;
+  font-size: clamp(.95rem, 3.6vw, 1.1rem);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#s4 .s4-eq-arrow { color: var(--ink-2); margin-inline: 4px; }
+#s4 .s4-eq-sub { font-size: .85rem; color: var(--ink-2); text-align: center; }
+#s4 .s4-points { list-style: none; display: grid; gap: 8px; }
+#s4 .s4-points li { padding-inline-start: 14px; border-inline-start: 3px solid var(--leaf-soft); }
+
+/* ---------- Enrichment ---------- */
+#s4 .s4-list { padding-inline-start: 1.2em; display: grid; gap: 4px; }
+#s4 .s4-list:not(.s4-list--num) { list-style: disc; }
+#s4 .s4-list--num { list-style: decimal; }
+
+#s4 .s4-working {
+  margin-block: 10px 4px;
+  padding: 12px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+}
+#s4 .s4-working-title { font-weight: 600; margin-block-end: 6px; }
+#s4 .s4-steps {
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+}
+#s4 .s4-steps strong { color: var(--leaf); }
+#s4 .s4-steps-note { display: block; font-size: .85rem; color: var(--ink-2); }
+
+#s4 .s4-cap { margin-block-start: 14px; font-size: .85rem; color: var(--ink-2); padding-block-end: 6px; }
+#s4 .data-table th[scope="row"] { font-weight: 500; }
+#s4 .s4-footnote { font-size: .82rem; color: var(--ink-2); text-wrap: pretty; }
+
+/* Horizontal bar chart (HTML, so labels stay readable at 375px) */
+#s4 .s4-bars { margin-block-start: 18px; max-inline-size: 640px; inline-size: 100%; }
+#s4 .s4-bars-list { list-style: none; display: grid; gap: 12px; }
+#s4 .s4-bar, #s4 .s4-axis-row { display: grid; gap: 4px; }
+@media (min-width: 560px) {
+  #s4 :is(.s4-bar, .s4-axis-row) { grid-template-columns: 11.5em minmax(0, 1fr); align-items: center; gap: 12px; }
+}
+#s4 .s4-bar-label { font-size: .88rem; color: var(--ink); }
+#s4 .s4-bar-track {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 26px;
+  /* gridlines every 20 % */
+  background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px 20%);
+  border-inline-end: 1px solid var(--line); /* closes the 100 % gridline; track is always dir=ltr */
+}
+#s4 .s4-bar-fill {
+  flex: none;
+  block-size: 18px;
+  inline-size: max(3px, calc(var(--v) * 1%));
+  border-start-start-radius: 0; border-end-start-radius: 0; border-start-end-radius: 4px; border-end-end-radius: 4px;
+}
+#s4 .s4-bar--leaf .s4-bar-fill { background: var(--leaf); }
+#s4 .s4-bar--coral .s4-bar-fill { background: var(--coral); }
+#s4 .s4-bar--range .s4-bar-fill {
+  margin-inline-start: calc(var(--from) * 1%);
+  inline-size: calc((var(--to) - var(--from)) * 1%);
+  border-radius: 4px;
+  border: 1.5px solid var(--ink-2);
+  background: repeating-linear-gradient(45deg, var(--ink-2) 0 2px, transparent 2px 6px);
+}
+#s4 .s4-bar-val { font-size: .85rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); }
+
+#s4 .s4-axis {
+  position: relative;
+  block-size: 1.4em;
+  margin-block-start: 4px;
+  margin-inline-end: 0;
+  font-size: .75rem;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+#s4 .s4-axis span { position: absolute; inset-inline-start: calc(var(--t) * 1%); translate: -50% 0; }
+#s4 .s4-axis span:first-child { translate: 0 0; }
+#s4 .s4-axis span:last-child { translate: -100% 0; }
+
+/* Keep the wide table/chart from widening the enrichment grid on phones. */
+@media (max-width: 699px) { #s4 .enrich-grid { grid-template-columns: minmax(0, 1fr); } }
+#s4 .enrich-grid > .field { min-inline-size: 0; }
+#s4 .data-table thead th { white-space: normal; }
+@media (max-width: 559px) { #s4 .data-table :is(th, td) { padding-inline: 8px; } }

@@ -1,0 +1,330 @@
+<div class="panel static">
+  <figure class="equation-figure">
+    <div class="equation" dir="ltr">
+      <span class="chem">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></span>
+      <span class="eq-arrow"><span class="eq-over"><span lang="ar">خميرة</span><span lang="en">yeast</span></span><span class="eq-line" aria-hidden="true"></span></span>
+      <span class="chem">2C<sub>2</sub>H<sub>5</sub>OH <span class="eq-plus">+</span> 2CO<sub>2</sub></span>
+    </div>
+    <figcaption><span lang="ar">التخمير: الجلوكوز ← إيثانول + ثاني أكسيد الكربون</span><span lang="en">Fermentation: glucose → ethanol + carbon dioxide</span></figcaption>
+  </figure>
+  <div class="pros-cons">
+    <div>
+      <h3 class="pc-title pc-title--pro"><span lang="ar">المزايا</span><span lang="en">Pros</span></h3>
+      <ul class="pc-list"><li class="pc-card pc-card--pro"><h4><span lang="ar">متجدد</span><span lang="en">Renewable</span></h4><p><span lang="ar">نزرع المحاصيل من جديد كل موسم، بخلاف النفط الذي ينفد.</span><span lang="en">Crops grow back every season, unlike oil, which runs out.</span></p></li><li class="pc-card pc-card--pro"><h4><span lang="ar">يعيد استخدام المخلفات</span><span lang="en">Reuses waste</span></h4><p><span lang="ar">يمكن صنعه من زيت الطهي المستعمل وبقايا المحاصيل.</span><span lang="en">It can be made from used cooking oil and crop leftovers.</span></p></li><li class="pc-card pc-card--pro"><h4><span lang="ar">كربون صافٍ أقل</span><span lang="en">Lower net CO₂</span></h4><p><span lang="ar">تمتص النباتات CO₂ أثناء نموها، فيقل صافي الانبعاثات مقارنةً بالوقود الأحفوري.</span><span lang="en">Plants absorb CO₂ as they grow, so net emissions are lower than with fossil fuels.</span></p></li></ul>
+    </div>
+    <div>
+      <h3 class="pc-title pc-title--con"><span lang="ar">العيوب</span><span lang="en">Cons</span></h3>
+      <ul class="pc-list"><li class="pc-card pc-card--con"><h4><span lang="ar">ينافس الغذاء</span><span lang="en">Competes with food</span></h4><p><span lang="ar">قد تنافس محاصيله محاصيلَ الغذاء على الأرض والماء.</span><span lang="en">Fuel crops can compete with food crops for land and water.</span></p></li><li class="pc-card pc-card--con"><h4><span lang="ar">طاقة أقل</span><span lang="en">Less energy</span></h4><p><span lang="ar">يعطي لتر الإيثانول طاقة أقل بنحو الثلث من لتر البنزين (حسبناها في النشاط الإثرائي أدناه).</span><span lang="en">A litre of ethanol gives about a third less energy than a litre of gasoline (we calculated it in the enrichment activity below).</span></p></li><li class="pc-card pc-card--con"><h4><span lang="ar">يحتاج موارد</span><span lang="en">Needs resources</span></h4><p><span lang="ar">يحتاج أرضاً وماءً وطاقة للمعالجة.</span><span lang="en">It needs land, water and energy for processing.</span></p></li></ul>
+    </div>
+  </div>
+  <div class="vision-note">
+    <h3><span lang="ar">رؤية السعودية 2030</span><span lang="en">Saudi Vision 2030</span></h3>
+    <p><span lang="ar">تستهدف رؤية 2030 أن يأتي جزء كبير من كهرباء المملكة (نحو النصف) من مصادر متجددة بحلول عام 2030.</span><span lang="en">Vision 2030 aims for a large share of the Kingdom&rsquo;s electricity (about half) to come from renewable sources by 2030.</span></p>
+    <p><span lang="ar">رأينا كمجموعة: الوقود الحيوي يكمّل الشمس والرياح، لأنه وقود سائل يناسب السيارات والشاحنات، ويمكن صنعه من مخلفات محلية مثل زيت الطهي المستعمل في المطاعم.</span><span lang="en">Our view as a group: biofuel complements solar and wind, because it is a liquid fuel that suits cars and trucks, and it can be made from local waste such as used cooking oil from restaurants.</span></p>
+  </div>
+</div>
+
+<div class="works">
+  <h3 class="works-title"><span lang="ar">أعمالنا</span><span lang="en">Our work</span></h3>
+
+  <article class="work" aria-labelledby="s6-calc-title">
+    <p class="work-tag"><span lang="ar">حاسبة</span><span lang="en">Calculator</span></p>
+    <h3 class="work-title" id="s6-calc-title"><span lang="ar">كم إيثانولاً ينتج السكر؟</span><span lang="en">How much ethanol from sugar?</span></h3>
+    <p class="work-desc"><span lang="ar">برمجنا حاسبة تطبّق معادلة التخمير: اكتب كتلة الجلوكوز فتظهر كتلة الإيثانول وحجمه وطاقته وكتلة CO₂.</span><span lang="en">We coded a calculator that applies the fermentation equation: type a glucose mass to get the ethanol mass, volume and energy, and the CO₂ mass.</span></p>
+
+    <div class="calc s6-calc">
+      <div class="s6-field">
+        <label for="s6-glucose"><span lang="ar">كتلة الجلوكوز</span><span lang="en">Glucose mass</span></label>
+        <div class="s6-input" dir="ltr">
+          <input id="s6-glucose" type="number" inputmode="decimal" min="0" max="1000000" step="any" value="100" autocomplete="off" aria-describedby="s6-hint" aria-invalid="false">
+          <span class="s6-unit" aria-hidden="true">g</span>
+        </div>
+        <p class="s6-hint" id="s6-hint"><span lang="ar">بالغرام، من 0 إلى 1,000,000 (طن واحد).</span><span lang="en">In grams, from 0 to 1,000,000 (one tonne).</span></p>
+      </div>
+      <div class="s6-presets" role="group" aria-labelledby="s6-presets-label">
+        <span class="s6-presets-label" id="s6-presets-label"><span lang="ar">جرّب:</span><span lang="en">Try:</span></span>
+        <button type="button" class="s6-preset" data-g="100" dir="ltr">100 g</button>
+        <button type="button" class="s6-preset" data-g="180.16"><span lang="ar">مول واحد</span><span lang="en">1 mol</span> · <bdi dir="ltr">180.16 g</bdi></button>
+        <button type="button" class="s6-preset" data-g="1000" dir="ltr">1 kg</button>
+      </div>
+      <output class="s6-out" for="s6-glucose" aria-live="polite">
+        <span class="s6-max"><span lang="ar">الحد الأقصى النظري</span><span lang="en">Theoretical maximum</span></span>
+        <span class="s6-stats">
+          <span class="s6-stat"><span class="s6-k"><span lang="ar">إيثانول (كتلة)</span><span lang="en">Ethanol (mass)</span></span><span class="s6-v" dir="ltr">51.1 g</span></span>
+          <span class="s6-stat"><span class="s6-k"><span lang="ar">إيثانول (حجم)</span><span lang="en">Ethanol (volume)</span></span><span class="s6-v" dir="ltr">64.8 mL</span></span>
+          <span class="s6-stat"><span class="s6-k"><span lang="ar">ثاني أكسيد الكربون</span><span lang="en">Carbon dioxide</span></span><span class="s6-v" dir="ltr">48.9 g</span></span>
+          <span class="s6-stat"><span class="s6-k"><span lang="ar">طاقة الإيثانول</span><span lang="en">Ethanol energy</span></span><span class="s6-v" dir="ltr">1.36 MJ</span></span>
+        </span>
+      </output>
+      <details class="s6-how">
+        <summary><span lang="ar">كيف تحسب؟</span><span lang="en">How does it calculate?</span></summary>
+        <ul class="s6-formulas" dir="ltr">
+          <li>ethanol g = glucose g × 92.14 ÷ 180.16</li>
+          <li>CO<sub>2</sub> g = glucose g × 88.02 ÷ 180.16</li>
+          <li>ethanol mL = ethanol g ÷ 0.789 g/mL</li>
+          <li>energy MJ = ethanol L × 21 MJ/L</li>
+        </ul>
+        <p><span lang="ar">المول الواحد من الجلوكوز (180.16 g) يعطي مولين من الإيثانول (<bdi dir="ltr">2 × 46.07 = 92.14 g</bdi>) ومولين من CO₂ (<bdi dir="ltr">2 × 44.01 = 88.02 g</bdi>)، ومجموعهما 180.16 g، فالكتلة محفوظة. المصانع الحقيقية تحصل على أقل من هذا الحد لأن الخميرة تستهلك جزءاً من السكر لنموها.</span><span lang="en">One mole of glucose (180.16 g) gives two moles of ethanol (2 × 46.07 = 92.14 g) and two moles of CO₂ (2 × 44.01 = 88.02 g). They add up to 180.16 g, so mass is conserved. Real plants get less than this limit because yeast uses some of the sugar to grow.</span></p>
+      </details>
+    </div>
+  </article>
+
+  <article class="work" aria-labelledby="s6-poster-title">
+    <p class="work-tag"><span lang="ar">ملصق علمي</span><span lang="en">Poster</span></p>
+    <h3 class="work-title" id="s6-poster-title"><span lang="ar">الوقود الحيوي في دقيقة</span><span lang="en">Biofuel in one minute</span></h3>
+    <p class="work-desc"><span lang="ar">صمّمنا ملصقاً يلخّص طريقين للوقود الحيوي: من المصدر إلى العملية إلى المنتج إلى الاستخدام.</span><span lang="en">We designed a poster that sums up two biofuel routes: source, process, product, use.</span></p>
+
+    <figure class="fig s6-poster">
+      <div class="s6-lane s6-lane--eth">
+        <h4 class="s6-lane-title"><span lang="ar">طريق الإيثانول الحيوي</span><span lang="en">The bioethanol route</span></h4>
+        <ol class="s6-steps">
+          <li class="s6-step">
+            <span class="s6-stage"><span lang="ar">١ · المصدر</span><span lang="en">1 · Source</span></span>
+            <span class="s6-icons" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 21V4M12 21V3M17 21V5M5.5 9h3M5.5 15h3M10.5 8h3M10.5 14h3M15.5 10h3M15.5 16h3M12 6c2.5-2 5-2.4 7-1.4"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 3c2.6 0 4 4 4 9s-1.4 9-4 9-4-4-4-9 1.4-9 4-9zM12 4v16M8.6 8.5h6.8M8.2 12.5h7.6M8.6 16.5h6.8M8 13c-3 2-4 5-3 8 2.6-.6 4.6-2.4 5.6-4.6M16 13c3 2 4 5 3 8-2.6-.6-4.6-2.4-5.6-4.6"/></svg>
+            </span>
+            <strong class="s6-name"><span lang="ar">قصب السكر والذرة</span><span lang="en">Sugar cane &amp; corn</span></strong>
+            <span class="s6-note"><span lang="ar">غنية بالسكر والنشا</span><span lang="en">Rich in sugar and starch</span></span>
+          </li>
+          <li class="s6-step">
+            <span class="s6-stage"><span lang="ar">٢ · العملية</span><span lang="en">2 · Process</span></span>
+            <span class="s6-icons" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.2 9.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9V3M7 15h10"/><circle cx="11" cy="18" r=".9"/><circle cx="14" cy="17" r=".7"/><circle cx="12.5" cy="12.5" r=".7"/></svg>
+            </span>
+            <strong class="s6-name"><span lang="ar">التخمير</span><span lang="en">Fermentation</span></strong>
+            <span class="s6-note"><span lang="ar">الخميرة تحوّل الجلوكوز دون أكسجين</span><span lang="en">Yeast converts glucose without oxygen</span></span>
+          </li>
+          <li class="s6-step">
+            <span class="s6-stage"><span lang="ar">٣ · المنتج</span><span lang="en">3 · Product</span></span>
+            <span class="s6-icons" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 6h9l3 3v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM8 3h4v3M9 17c0-4 3-6 6-6 0 4-2.4 6-6 6zM9 17l3-3"/></svg>
+            </span>
+            <strong class="s6-name"><span lang="ar">الإيثانول الحيوي</span><span lang="en">Bioethanol</span></strong>
+            <span class="s6-note" dir="ltr">C<sub>2</sub>H<sub>5</sub>OH</span>
+          </li>
+          <li class="s6-step">
+            <span class="s6-stage"><span lang="ar">٤ · الاستخدام</span><span lang="en">4 · Use</span></span>
+            <span class="s6-icons" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 17H4a1 1 0 0 1-1-1v-3l2-5h14l2 5v3a1 1 0 0 1-1 1h-1M3 13h18M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+            </span>
+            <strong class="s6-name"><span lang="ar">السيارات</span><span lang="en">Cars</span></strong>
+            <span class="s6-note"><span lang="ar">يُخلط مع البنزين، مثل E10 (10 % إيثانول)</span><span lang="en">Mixed with gasoline, e.g. E10 (10 % ethanol)</span></span>
+          </li>
+        </ol>
+      </div>
+
+      <div class="s6-lane s6-lane--bio">
+        <h4 class="s6-lane-title"><span lang="ar">طريق الديزل الحيوي</span><span lang="en">The biodiesel route</span></h4>
+        <ol class="s6-steps">
+          <li class="s6-step">
+            <span class="s6-stage"><span lang="ar">١ · المصدر</span><span lang="en">1 · Source</span></span>
+            <span class="s6-icons" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3c3 5 6 8 6 12a6 6 0 0 1-12 0c0-4 3-7 6-12zM9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></svg>
+              <svg viewBox="0 0 24 24"><circle cx="7.5" cy="9" r="3.2"/><circle cx="16" cy="7" r="2.6"/><circle cx="14" cy="15.5" r="4.2"/><circle cx="7.5" cy="9" r=".8"/><circle cx="14" cy="15.5" r="1.2"/><path d="M4 20c2-1.4 4-1.4 6 0"/></svg>
+            </span>
+            <strong class="s6-name"><span lang="ar">زيت الطهي المستعمل والطحالب</span><span lang="en">Used cooking oil &amp; algae</span></strong>
+            <span class="s6-note"><span lang="ar">غنية بالزيوت والدهون</span><span lang="en">Rich in oils and fats</span></span>
+          </li>
+          <li class="s6-step">
+            <span class="s6-stage"><span lang="ar">٢ · العملية</span><span lang="en">2 · Process</span></span>
+            <span class="s6-icons" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16M6 4v14a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V4M6 13h12M9 8h6l-1.6-1.6M15 10H9l1.6 1.6"/></svg>
+            </span>
+            <strong class="s6-name"><span lang="ar">الأسترة التبادلية</span><span lang="en">Transesterification</span></strong>
+            <span class="s6-note"><span lang="ar">زيت + ميثانول مع عامل حفّاز</span><span lang="en">Oil + methanol with a catalyst</span></span>
+          </li>
+          <li class="s6-step">
+            <span class="s6-stage"><span lang="ar">٣ · المنتج</span><span lang="en">3 · Product</span></span>
+            <span class="s6-icons" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 6h9l3 3v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM8 3h4v3M11.5 10c1.8 2.6 3 4 3 5.6a3 3 0 0 1-6 0c0-1.6 1.2-3 3-5.6z"/></svg>
+            </span>
+            <strong class="s6-name"><span lang="ar">الديزل الحيوي</span><span lang="en">Biodiesel</span></strong>
+            <span class="s6-note"><span lang="ar">والجلسرين ناتج جانبي</span><span lang="en">Glycerol is a by-product</span></span>
+          </li>
+          <li class="s6-step">
+            <span class="s6-stage"><span lang="ar">٤ · الاستخدام</span><span lang="en">4 · Use</span></span>
+            <span class="s6-icons" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M2 6h11v11H2zM13 10h5l3 3v4h-8M8 17h3"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+            </span>
+            <strong class="s6-name"><span lang="ar">محركات الديزل</span><span lang="en">Diesel engines</span></strong>
+            <span class="s6-note"><span lang="ar">شاحنات وحافلات ومولّدات، مثل خليط B20</span><span lang="en">Trucks, buses, generators, e.g. a B20 blend</span></span>
+          </li>
+        </ol>
+      </div>
+
+      <p class="s6-cycle">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2"/></svg>
+        <span><span lang="ar">الدورة: النبات يمتص CO₂ وهو ينمو، والوقود يطلقه عند احتراقه، ثم يمتصه نبات جديد.</span><span lang="en">The cycle: plants take in CO₂ as they grow, the fuel releases it when burned, and new plants take it in again.</span></span>
+      </p>
+      <figcaption><span lang="ar">ملصقنا: طريقا الوقود الحيوي من المصدر إلى الاستخدام.</span><span lang="en">Our poster: the two biofuel routes from source to use.</span></figcaption>
+    </figure>
+  </article>
+</div>
+
+<div class="enrich">
+  <h3 class="enrich-badge"><span lang="ar">نشاط إثرائي من مناهج موهبة</span><span lang="en">Enrichment activity from Mawhiba curriculum</span></h3>
+  <dl class="enrich-grid">
+    <div class="field"><dt><span lang="ar">العنوان</span><span lang="en">Title</span></dt><dd><span lang="ar">مقارنة الإيثانول بالبنزين</span><span lang="en">Ethanol vs gasoline</span></dd></div>
+    <div class="field"><dt><span lang="ar">الهدف</span><span lang="en">Goal</span></dt><dd><span lang="ar">أن نحسب كم من الطاقة نحصل عليه من الإيثانول المصنوع من كمية معيّنة من السكر، ونقارنه بالبنزين لتراً بلتر.</span><span lang="en">To calculate how much energy we get from the ethanol made from a set amount of sugar, and compare it with gasoline litre for litre.</span></dd></div>
+    <div class="field"><dt><span lang="ar">الأدوات</span><span lang="en">Materials</span></dt><dd>
+      <ul class="s6-list">
+        <li><span lang="ar">معادلة التخمير الموزونة</span><span lang="en">The balanced fermentation equation</span></li>
+        <li><span lang="ar">الكتل الذرية من الجدول الدوري (C = 12.01، H = 1.008، O = 16.00)</span><span lang="en">Atomic masses from the periodic table (C = 12.01, H = 1.008, O = 16.00)</span></li>
+        <li><span lang="ar">كثافة الإيثانول 0.789 g/mL</span><span lang="en">Ethanol density 0.789 g/mL</span></li>
+        <li><span lang="ar">كثافة الطاقة: الإيثانول ≈ 21 MJ/L، البنزين ≈ 32 MJ/L</span><span lang="en">Energy density: ethanol ≈ 21 MJ/L, gasoline ≈ 32 MJ/L</span></li>
+        <li><span lang="ar">حاسبتنا أعلاه</span><span lang="en">Our calculator above</span></li>
+      </ul>
+    </dd></div>
+    <div class="field"><dt><span lang="ar">الخطوات</span><span lang="en">Steps</span></dt><dd>
+      <ol class="s6-list">
+        <li><span lang="ar">كتبنا المعادلة وحسبنا الكتل المولية: الجلوكوز 180.16، الإيثانول 46.07، CO₂ 44.01 g/mol.</span><span lang="en">We wrote the equation and worked out molar masses: glucose 180.16, ethanol 46.07, CO₂ 44.01 g/mol.</span></li>
+        <li><span lang="ar">حوّلنا 1000 g من الجلوكوز إلى كتلة إيثانول بالنسبة <bdi dir="ltr">92.14 ÷ 180.16</bdi>.</span><span lang="en">We turned 1000 g of glucose into a mass of ethanol with the ratio 92.14 ÷ 180.16.</span></li>
+        <li><span lang="ar">حوّلنا الكتلة إلى حجم بالقسمة على الكثافة.</span><span lang="en">We turned the mass into a volume by dividing by the density.</span></li>
+        <li><span lang="ar">ضربنا الحجم باللتر في 21 MJ/L لنحصل على الطاقة.</span><span lang="en">We multiplied the volume in litres by 21 MJ/L to get the energy.</span></li>
+        <li><span lang="ar">قارنّا بالبنزين وبخليطين (E10 و E85) ورسمنا مخططاً بيانياً.</span><span lang="en">We compared with gasoline and two blends (E10 and E85) and drew a bar chart.</span></li>
+      </ol>
+    </dd></div>
+    <div class="field field--wide"><dt><span lang="ar">النتائج والأشكال</span><span lang="en">Results &amp; figures</span></dt><dd>
+      <div class="s6-results">
+        <div class="table-scroll">
+          <table class="data-table">
+            <caption><span lang="ar">مثال محلول: 1000 g من الجلوكوز</span><span lang="en">Worked example: 1000 g of glucose</span></caption>
+            <thead><tr><th scope="col"><span lang="ar">الخطوة</span><span lang="en">Step</span></th><th scope="col"><span lang="ar">الحساب</span><span lang="en">Working</span></th><th scope="col"><span lang="ar">الناتج</span><span lang="en">Result</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span lang="ar">كتلة الإيثانول</span><span lang="en">Ethanol mass</span></th><td class="num" dir="ltr">1000 × 92.14 ÷ 180.16</td><td class="num" dir="ltr">511.4 g</td></tr>
+              <tr><th scope="row"><span lang="ar">كتلة CO₂</span><span lang="en">CO₂ mass</span></th><td class="num" dir="ltr">1000 × 88.02 ÷ 180.16</td><td class="num" dir="ltr">488.6 g</td></tr>
+              <tr><th scope="row"><span lang="ar">حجم الإيثانول</span><span lang="en">Ethanol volume</span></th><td class="num" dir="ltr">511.4 ÷ 0.789</td><td class="num" dir="ltr">648.2 mL</td></tr>
+              <tr><th scope="row"><span lang="ar">طاقة الإيثانول</span><span lang="en">Ethanol energy</span></th><td class="num" dir="ltr">0.648 L × 21</td><td class="num" dir="ltr">≈ 13.6 MJ</td></tr>
+              <tr><th scope="row"><span lang="ar">بنزين بالطاقة نفسها</span><span lang="en">Gasoline with the same energy</span></th><td class="num" dir="ltr">13.6 ÷ 32</td><td class="num" dir="ltr">≈ 0.43 L</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="fig s6-chart">
+          <svg viewBox="0 0 420 266" role="img" aria-labelledby="s6-chart-desc" dir="ltr">
+<desc id="s6-chart-desc">Energy per litre: gasoline 32 MJ, E10 30.9 MJ, E85 22.7 MJ, ethanol 21 MJ. / الطاقة لكل لتر: البنزين 32، E10 ‏30.9، E85 ‏22.7، الإيثانول 21 ميغاجول.</desc>
+<g class="s6-grid">
+<line x1="110" y1="16" x2="110" y2="222"/>
+<line x1="190" y1="16" x2="190" y2="222"/>
+<line x1="270" y1="16" x2="270" y2="222"/>
+<line x1="350" y1="16" x2="350" y2="222"/>
+</g>
+<g class="s6-axis">
+<text x="110" y="242" text-anchor="middle">0</text>
+<text x="190" y="242" text-anchor="middle">10</text>
+<text x="270" y="242" text-anchor="middle">20</text>
+<text x="350" y="242" text-anchor="middle">30</text>
+<text x="230" y="262" text-anchor="middle" lang="ar">الطاقة لكل لتر (MJ/L)</text>
+<text x="230" y="262" text-anchor="middle" lang="en">Energy per litre (MJ/L)</text>
+</g>
+<g class="s6-labels">
+<text x="100" y="46" text-anchor="start" lang="ar">بنزين</text>
+<text x="100" y="46" text-anchor="end" lang="en">Gasoline</text>
+<text x="100" y="96" text-anchor="start" lang="ar">E10</text>
+<text x="100" y="96" text-anchor="end" lang="en">E10</text>
+<text x="100" y="146" text-anchor="start" lang="ar">E85</text>
+<text x="100" y="146" text-anchor="end" lang="en">E85</text>
+<text x="100" y="196" text-anchor="start" lang="ar">إيثانول</text>
+<text x="100" y="196" text-anchor="end" lang="en">Ethanol</text>
+</g>
+<g class="s6-bars">
+<path class="s6-bar s6-bar--ref" d="M110 26h252a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H110z"/>
+<path class="s6-bar" d="M110 76h243.2a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H110z"/>
+<path class="s6-bar" d="M110 126h177.2a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H110z"/>
+<path class="s6-bar" d="M110 176h164a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H110z"/>
+</g>
+<g class="s6-values">
+<text x="374" y="46">32</text>
+<text x="365.2" y="96">30.9</text>
+<text x="299.2" y="146">22.7</text>
+<text x="286" y="196">21 (−34 %)</text>
+</g>
+</svg>
+          <figcaption><span lang="ar">رسمنا كثافة الطاقة لكل لتر. الخلطات محسوبة بالحجم، مثلاً <bdi dir="ltr">E10 = 0.9 × 32 + 0.1 × 21 = 30.9 MJ/L</bdi>.</span><span lang="en">We plotted energy per litre. Blends are worked out by volume, e.g. E10 = 0.9 × 32 + 0.1 × 21 = 30.9 MJ/L.</span></figcaption>
+        </figure>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <caption><span lang="ar">الطاقة لكل لتر مقارنةً بالبنزين</span><span lang="en">Energy per litre compared with gasoline</span></caption>
+            <thead><tr><th scope="col"><span lang="ar">الوقود</span><span lang="en">Fuel</span></th><th scope="col">MJ/L</th><th scope="col"><span lang="ar">من طاقة البنزين</span><span lang="en">Of gasoline&rsquo;s energy</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span lang="ar">بنزين</span><span lang="en">Gasoline</span></th><td class="num" dir="ltr">32</td><td class="num" dir="ltr">100 %</td></tr>
+              <tr><th scope="row">E10</th><td class="num" dir="ltr">30.9</td><td class="num" dir="ltr">96.6 %</td></tr>
+              <tr><th scope="row">E85</th><td class="num" dir="ltr">22.7</td><td class="num" dir="ltr">70.8 %</td></tr>
+              <tr><th scope="row"><span lang="ar">إيثانول نقي</span><span lang="en">Pure ethanol</span></th><td class="num" dir="ltr">21</td><td class="num" dir="ltr">65.6 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </dd></div>
+    <div class="field"><dt><span lang="ar">الاستنتاج</span><span lang="en">Conclusion</span></dt><dd><span lang="ar">لتر الإيثانول يحمل طاقة أقل من لتر البنزين بنحو 34 %، فالسيارة تحتاج نحو 1.5 لتر إيثانول مقابل كل لتر بنزين. وكيلوغرام السكر يعطي في أحسن الأحوال 0.65 لتر إيثانول فقط. لكن الخلط بنسبة صغيرة مثل E10 لا يُنقص الطاقة إلا بنحو 3.4 %، ويستبدل جزءاً من النفط بوقود متجدد. الخلاصة: الوقود الحيوي مفيد مكمّلاً، وليس بديلاً كاملاً.</span><span lang="en">A litre of ethanol holds about 34 % less energy than a litre of gasoline, so a car needs about 1.5 L of ethanol for every litre of gasoline. A kilogram of sugar gives at best only 0.65 L of ethanol. But a small blend such as E10 cuts the energy by only about 3.4 % and swaps part of the oil for a renewable fuel. Our verdict: biofuel is a useful supplement, not a full replacement.</span></dd></div>
+    <div class="field"><dt><span lang="ar">ربط بالحياة</span><span lang="en">Real-life link</span></dt><dd><span lang="ar">المملكة من أكبر منتجي التمور، والتمور التالفة غنية بالسكر ويمكن تخميرها إلى إيثانول بدل رميها. وزيت الطهي المستعمل في المطاعم يمكن جمعه وتحويله إلى ديزل حيوي للشاحنات والمولّدات.</span><span lang="en">Saudi Arabia is one of the biggest date producers, and damaged dates are rich in sugar, so they could be fermented into ethanol instead of being thrown away. Used cooking oil from restaurants can be collected and turned into biodiesel for trucks and generators.</span></dd></div>
+  </dl>
+</div>
+
+<div class="learned">
+  <h3><span lang="ar">ماذا تعلمنا؟</span><span lang="en">What we learned</span></h3>
+  <ul>
+    <li><span lang="ar">الخميرة تخمّر جزيء جلوكوز واحداً إلى جزيئين من الإيثانول وجزيئين من CO₂ دون أكسجين، والكتلة محفوظة: <bdi dir="ltr">180.16 g → 92.14 g + 88.02 g</bdi>.</span><span lang="en">Yeast ferments one glucose into two ethanol and two CO₂ without oxygen, and mass is conserved: 180.16 g → 92.14 g + 88.02 g.</span></li>
+    <li><span lang="ar">الإيثانول الحيوي يأتي من السكر والنشا بالتخمير، والديزل الحيوي يأتي من الزيوت بالأسترة التبادلية.</span><span lang="en">Bioethanol comes from sugar and starch by fermentation; biodiesel comes from oils by transesterification.</span></li>
+    <li><span lang="ar">لتر الإيثانول يعطي طاقة أقل من لتر البنزين بنحو 34 %، لذلك يُخلط عادةً بنسبة صغيرة مثل E10.</span><span lang="en">A litre of ethanol gives about 34 % less energy than a litre of gasoline, so it is usually blended in small amounts such as E10.</span></li>
+    <li><span lang="ar">الوقود الحيوي متجدد، لكنه يحتاج أرضاً وماءً، وأفضل مصادره المخلفات التي لا تنافس الغذاء.</span><span lang="en">Biofuel is renewable but needs land and water; its best sources are wastes that do not compete with food.</span></li>
+  </ul>
+</div>
+
+<div class="quiz" data-quiz>
+  <h3 class="quiz-title"><span lang="ar">اختبر نفسك</span><span lang="en">Test yourself</span></h3>
+  <ol class="quiz-list">
+    <li class="quiz-q">
+      <p class="quiz-stem"><span lang="ar">ما نواتج تخمير الجلوكوز بالخميرة؟</span><span lang="en">What does yeast make when it ferments glucose?</span></p>
+      <ul class="quiz-opts">
+        <li><button type="button" class="quiz-opt"><span lang="ar">أكسجين وماء</span><span lang="en">Oxygen and water</span></button></li>
+        <li><button type="button" class="quiz-opt" data-correct><span lang="ar">إيثانول وثاني أكسيد الكربون</span><span lang="en">Ethanol and carbon dioxide</span></button></li>
+        <li><button type="button" class="quiz-opt"><span lang="ar">نشا وبروتين</span><span lang="en">Starch and protein</span></button></li>
+        <li><button type="button" class="quiz-opt"><span lang="ar">ميثان وأكسجين</span><span lang="en">Methane and oxygen</span></button></li>
+      </ul>
+      <p class="quiz-why" hidden><span lang="ar"><bdi dir="ltr">C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂</bdi>: الإيثانول هو الوقود، وغاز CO₂ هو الفقاعات التي نراها.</span><span lang="en">C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂: the ethanol is the fuel, and the CO₂ is the bubbles we see.</span></p>
+    </li>
+    <li class="quiz-q">
+      <p class="quiz-stem"><span lang="ar">كم غراماً من الإيثانول ينتج نظرياً من 180.16 g (مول واحد) من الجلوكوز؟</span><span lang="en">In theory, how many grams of ethanol come from 180.16 g (one mole) of glucose?</span></p>
+      <ul class="quiz-opts">
+        <li><button type="button" class="quiz-opt"><span dir="ltr">46.07 g</span></button></li>
+        <li><button type="button" class="quiz-opt"><span dir="ltr">180.16 g</span></button></li>
+        <li><button type="button" class="quiz-opt" data-correct><span dir="ltr">92.14 g</span></button></li>
+        <li><button type="button" class="quiz-opt"><span dir="ltr">88.02 g</span></button></li>
+      </ul>
+      <p class="quiz-why" hidden><span lang="ar">المول الواحد من الجلوكوز يعطي مولين من الإيثانول: <bdi dir="ltr">2 × 46.07 = 92.14 g</bdi>. أما 88.02 g فهي كتلة CO₂.</span><span lang="en">One mole of glucose gives two moles of ethanol: 2 × 46.07 = 92.14 g. 88.02 g is the mass of the CO₂.</span></p>
+    </li>
+    <li class="quiz-q">
+      <p class="quiz-stem"><span lang="ar">لتر الإيثانول (≈ 21 MJ) يعطي تقريباً كم من طاقة لتر البنزين (≈ 32 MJ)؟</span><span lang="en">A litre of ethanol (≈ 21 MJ) gives roughly what share of a litre of gasoline&rsquo;s energy (≈ 32 MJ)?</span></p>
+      <ul class="quiz-opts">
+        <li><button type="button" class="quiz-opt" data-correct><span lang="ar">نحو الثلثين (≈ 66 %)</span><span lang="en">About two-thirds (≈ 66 %)</span></button></li>
+        <li><button type="button" class="quiz-opt"><span lang="ar">الطاقة نفسها (100 %)</span><span lang="en">The same (100 %)</span></button></li>
+        <li><button type="button" class="quiz-opt"><span lang="ar">نحو الربع (≈ 25 %)</span><span lang="en">About a quarter (≈ 25 %)</span></button></li>
+        <li><button type="button" class="quiz-opt"><span lang="ar">أكثر بمرة ونصف (≈ 150 %)</span><span lang="en">One and a half times more (≈ 150 %)</span></button></li>
+      </ul>
+      <p class="quiz-why" hidden><span lang="ar"><bdi dir="ltr">21 ÷ 32 ≈ 0.66</bdi>، أي أقل بنحو 34 %. لذلك تحتاج السيارة نحو 1.5 لتر إيثانول مقابل كل لتر بنزين.</span><span lang="en">21 ÷ 32 ≈ 0.66, about 34 % less. So a car needs about 1.5 L of ethanol for every litre of gasoline.</span></p>
+    </li>
+    <li class="quiz-q">
+      <p class="quiz-stem"><span lang="ar">بأي عملية يتحوّل زيت الطهي المستعمل إلى ديزل حيوي؟</span><span lang="en">Which process turns used cooking oil into biodiesel?</span></p>
+      <ul class="quiz-opts">
+        <li><button type="button" class="quiz-opt"><span lang="ar">التخمير بالخميرة</span><span lang="en">Fermentation by yeast</span></button></li>
+        <li><button type="button" class="quiz-opt"><span lang="ar">البناء الضوئي</span><span lang="en">Photosynthesis</span></button></li>
+        <li><button type="button" class="quiz-opt"><span lang="ar">التقطير فقط</span><span lang="en">Distillation only</span></button></li>
+        <li><button type="button" class="quiz-opt" data-correct><span lang="ar">الأسترة التبادلية</span><span lang="en">Transesterification</span></button></li>
+      </ul>
+      <p class="quiz-why" hidden><span lang="ar">يتفاعل الزيت مع الميثانول بوجود عامل حفّاز فينتج الديزل الحيوي، والجلسرين ناتج جانبي. التخمير يخص السكر لا الزيت.</span><span lang="en">The oil reacts with methanol and a catalyst to make biodiesel, with glycerol as a by-product. Fermentation works on sugar, not oil.</span></p>
+    </li>
+    <li class="quiz-q">
+      <p class="quiz-stem"><span lang="ar">لماذا يُعدّ صافي انبعاثات CO₂ من الوقود الحيوي أقل من الوقود الأحفوري؟</span><span lang="en">Why are biofuel&rsquo;s net CO₂ emissions lower than fossil fuels&rsquo;?</span></p>
+      <ul class="quiz-opts">
+        <li><button type="button" class="quiz-opt"><span lang="ar">لأنه لا يطلق CO₂ عند احتراقه</span><span lang="en">It releases no CO₂ when burned</span></button></li>
+        <li><button type="button" class="quiz-opt" data-correct><span lang="ar">لأن النباتات امتصت CO₂ أثناء نموها</span><span lang="en">The plants absorbed CO₂ while growing</span></button></li>
+        <li><button type="button" class="quiz-opt"><span lang="ar">لأنه يعطي طاقة أكثر من البنزين</span><span lang="en">It gives more energy than gasoline</span></button></li>
+        <li><button type="button" class="quiz-opt"><span lang="ar">لأنه لا يحتاج إلى أرض أو ماء</span><span lang="en">It needs no land or water</span></button></li>
+      </ul>
+      <p class="quiz-why" hidden><span lang="ar">الوقود الحيوي يطلق CO₂ عند احتراقه، لكن النباتات أخذت هذا الكربون من الهواء حديثاً، فيبقى الصافي أقل. لكنه ليس صفراً بسبب طاقة الزراعة والنقل والمعالجة.</span><span lang="en">Biofuel does release CO₂ when burned, but the plants recently took that carbon from the air, so the net is lower. It is not zero, because farming, transport and processing use energy.</span></p>
+    </li>
+  </ol>
+</div>

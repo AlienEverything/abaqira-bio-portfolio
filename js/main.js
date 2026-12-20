@@ -2,13 +2,29 @@ import './i18n.js';
 
 // Tools load one by one, so a broken tool never stops the page or the other tools.
 const TOOLS = ['organelles', 'photo', 'resp', 'decoder', 'thermo', 'hormones'];
+const toolLoads = [];
 for (const name of TOOLS) {
   const root = document.getElementById(`tool-${name}`);
   if (!root) continue;
-  import(`./tools/${name}.js`)
-    .then((mod) => mod.init(root))
-    .catch((err) => console.error(`[tool-${name}]`, err));
+  toolLoads.push(
+    import(`./tools/${name}.js`)
+      .then((mod) => mod.init(root))
+      .catch((err) => console.error(`[tool-${name}]`, err)),
+  );
 }
+
+import('./quiz.js').catch((err) => console.error('[quiz]', err));
+
+// Sections load after the tools so section code can rely on tool DOM existing.
+Promise.allSettled(toolLoads).then(() => {
+  for (let n = 1; n <= 8; n++) {
+    const root = document.getElementById(`s${n}`);
+    if (!root) continue;
+    import(`./sections/s${n}.js`)
+      .then((mod) => mod.init(root))
+      .catch((err) => console.error(`[section-s${n}]`, err));
+  }
+});
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
