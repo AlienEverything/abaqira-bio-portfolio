@@ -1,1 +1,152 @@
 /* Styles for #tool-organelles. Scope every selector under #tool-organelles. */
+#tool-organelles { container-type: inline-size; }
+
+/* ---------- Cell-type segmented toggle ---------- */
+#tool-organelles .org-seg {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+}
+#tool-organelles .org-seg button {
+  min-block-size: 44px;
+  padding-inline: 18px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 160ms ease, color 160ms ease, transform 120ms ease-out;
+}
+#tool-organelles .org-seg button[aria-pressed="true"] {
+  background: var(--leaf);
+  color: var(--card);
+}
+#tool-organelles .org-seg button:active { transform: scale(.97); }
+#tool-organelles .org-seg button:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  #tool-organelles .org-seg button[aria-pressed="false"]:hover { color: var(--ink); background: var(--leaf-soft); }
+}
+
+#tool-organelles .org-hint {
+  margin-block: 10px 0;
+  color: var(--ink-2);
+  font-size: .9rem;
+}
+
+/* ---------- Layout: card below on narrow, beside on wide ---------- */
+#tool-organelles .org-layout {
+  display: grid;
+  gap: 16px;
+  margin-block-start: 12px;
+}
+@container (min-width: 640px) {
+  #tool-organelles .org-layout {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 24px;
+  }
+}
+#tool-organelles .org-fig { margin: 0; }
+/* Narrow: let the drawing use part of the panel padding so small parts stay tappable. */
+@container (max-width: 639px) {
+  #tool-organelles .org-fig { margin-inline: -10px; }
+}
+
+/* ---------- Info card ---------- */
+#tool-organelles .org-card {
+  padding: 16px 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--coral);
+  border-radius: var(--radius);
+}
+#tool-organelles .org-name { margin: 0 0 6px; color: var(--ink); }
+#tool-organelles .org-fn { margin: 0; color: var(--ink); }
+#tool-organelles .org-where {
+  margin: 10px 0 0;
+  padding-block-start: 10px;
+  border-block-start: 1px dashed var(--line);
+  color: var(--ink-2);
+  font-size: .9rem;
+}
+
+/* ---------- The cell drawing (a picture: never mirrored) ---------- */
+#tool-organelles .cell {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-inline-size: 600px;
+  margin-inline: auto;
+  overflow: visible;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#tool-organelles .org {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 180ms ease;
+}
+#tool-organelles .org:not(.box):not(.sel) { opacity: .6; }
+#tool-organelles .org .o { transition: stroke 180ms ease, fill 180ms ease, stroke-width 180ms ease; }
+
+/* Fills and strokes: soft tints of the token colours. */
+#tool-organelles .f-cyto { fill: color-mix(in srgb, var(--sun) 9%, var(--card)); stroke: none; }
+#tool-organelles .mem { fill: none; stroke: var(--leaf); }
+#tool-organelles .f-wall { fill: color-mix(in srgb, var(--leaf-soft) 55%, var(--card)); stroke: color-mix(in srgb, var(--leaf) 45%, var(--leaf-soft)); }
+#tool-organelles .f-nuc { fill: color-mix(in srgb, var(--sun) 30%, var(--card)); stroke: color-mix(in srgb, var(--sun) 55%, var(--ink)); }
+#tool-organelles .f-nucleolus { fill: color-mix(in srgb, var(--sun) 55%, var(--ink-2)); stroke: color-mix(in srgb, var(--sun) 40%, var(--ink)); }
+#tool-organelles .chromatin { fill: none; stroke: color-mix(in srgb, var(--sun) 50%, var(--ink-2)); stroke-width: 1.5; opacity: .7; }
+#tool-organelles .f-mito { fill: color-mix(in srgb, var(--coral) 28%, var(--card)); stroke: color-mix(in srgb, var(--coral) 60%, var(--ink)); }
+#tool-organelles .cristae { fill: none; stroke: color-mix(in srgb, var(--coral) 70%, var(--ink)); stroke-width: 1.6; }
+#tool-organelles .f-rer { fill: none; stroke: color-mix(in srgb, var(--ink-2) 40%, var(--card)); }
+#tool-organelles .dot { fill: var(--ink-2); stroke: transparent; stroke-width: 1.5; }
+#tool-organelles .f-ser { fill: none; stroke: color-mix(in srgb, var(--leaf) 40%, var(--card)); }
+#tool-organelles .ser-in { fill: none; stroke: var(--card); stroke-width: 2.5; opacity: .8; }
+#tool-organelles .f-golgi { fill: none; stroke: color-mix(in srgb, var(--sun) 60%, var(--coral)); }
+#tool-organelles .f-lyso { fill: color-mix(in srgb, var(--coral) 16%, var(--card)); stroke: color-mix(in srgb, var(--coral) 55%, var(--ink)); }
+#tool-organelles .lyso-dot { fill: color-mix(in srgb, var(--coral) 70%, var(--ink)); }
+#tool-organelles .f-centri { fill: color-mix(in srgb, var(--ink-2) 22%, var(--card)); stroke: var(--ink-2); }
+#tool-organelles .centri-ln { fill: none; stroke: var(--ink-2); stroke-width: 1; opacity: .6; }
+#tool-organelles .f-chloro { fill: color-mix(in srgb, var(--leaf) 38%, var(--leaf-soft)); stroke: var(--leaf); }
+#tool-organelles .grana { fill: color-mix(in srgb, var(--leaf) 75%, var(--ink)); }
+#tool-organelles .f-vac { fill: color-mix(in srgb, var(--leaf-soft) 70%, var(--card)); stroke: color-mix(in srgb, var(--leaf) 45%, var(--card)); }
+
+/* Invisible enlarged hit areas for small parts and thin outlines. */
+#tool-organelles .hit { fill: transparent; stroke: none; }
+#tool-organelles .hit-line { fill: none; stroke: transparent; }
+
+/* Selected: coral outline. */
+#tool-organelles .org.sel .o { stroke: var(--coral); }
+#tool-organelles .org.sel .o.t { stroke-width: 3.5; }
+#tool-organelles .org.sel.box .f-cyto { fill: color-mix(in srgb, var(--coral-soft) 75%, var(--card)); }
+
+/* Keyboard focus: dashed coral outline on the focused part (outline on SVG <g> is unreliable). */
+#tool-organelles .org:not(.box):focus-visible { opacity: 1; }
+#tool-organelles .org:focus-visible .o { stroke: var(--coral); stroke-dasharray: 6 4; }
+#tool-organelles .org:focus-visible .o.t { stroke-width: 3.5; }
+/* The membrane is drawn over the cytoplasm's edge, so the cytoplasm shows focus with a tint. */
+#tool-organelles .org.box:focus-visible .f-cyto { fill: color-mix(in srgb, var(--coral-soft) 75%, var(--card)); }
+
+@media (hover: hover) {
+  #tool-organelles .org:not(.box):hover { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #tool-organelles .org,
+  #tool-organelles .org .o,
+  #tool-organelles .org-seg button { transition: none; }
+  #tool-organelles .org-seg button:active { transform: none; }
+}
