@@ -1,1 +1,214 @@
 /* Styles for #tool-resp. Scope every selector under #tool-resp. */
+#tool-resp {
+  container: resp / inline-size;
+  display: grid;
+  gap: clamp(28px, 5vw, 44px);
+}
+
+#tool-resp .resp-vh {
+  position: absolute;
+  inline-size: 1px; block-size: 1px;
+  overflow: hidden; clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Part A: stepper ---------- */
+#tool-resp .resp-a { display: grid; gap: 20px; }
+
+#tool-resp .resp-dots {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 0;
+}
+#tool-resp .resp-dots li { display: flex; align-items: center; flex: 1; }
+#tool-resp .resp-dots li:last-child { flex: 0; }
+/* connecting rule between dots */
+#tool-resp .resp-dots li:not(:last-child)::after {
+  content: "";
+  flex: 1;
+  block-size: 2px;
+  margin-inline: 6px;
+  background: var(--line);
+}
+#tool-resp .resp-dot {
+  inline-size: 44px; block-size: 44px;
+  flex: none;
+  display: grid; place-items: center;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--line);
+  background: var(--card);
+  color: var(--ink-2);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), color 200ms var(--ease-out), scale 120ms var(--ease-out);
+}
+#tool-resp .resp-dot.done { border-color: var(--leaf); color: var(--leaf); }
+#tool-resp .resp-dot[aria-current="step"] { background: var(--leaf); border-color: var(--leaf); color: var(--card); }
+#tool-resp .resp-dot:active { scale: .97; }
+
+#tool-resp .resp-body { display: grid; gap: 20px; }
+@container resp (width >= 640px) {
+  #tool-resp .resp-body { grid-template-columns: 1fr 1fr; align-items: start; gap: 32px; }
+}
+
+#tool-resp .resp-text { display: grid; gap: 8px; align-content: start; min-block-size: 15rem; }
+#tool-resp .resp-step { font-size: .8rem; font-weight: 500; color: var(--ink-2); }
+#tool-resp .resp-name { font-size: 1.35rem; font-weight: 650; line-height: 1.3; color: var(--ink); }
+#tool-resp .resp-where { color: var(--ink-2); }
+#tool-resp .resp-where b { color: var(--ink); font-weight: 600; }
+#tool-resp .resp-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+#tool-resp .resp-facts li { position: relative; padding-inline-start: 18px; }
+#tool-resp .resp-facts li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 2px; inset-block-start: .7em;
+  inline-size: 7px; block-size: 7px;
+  border-radius: 50%;
+  background: var(--leaf);
+}
+#tool-resp b { font-weight: 600; }
+#tool-resp .resp-tnum, #tool-resp .resp-num { font-variant-numeric: tabular-nums; }
+#tool-resp .resp-sofar { margin-block-start: 4px; }
+#tool-resp .resp-final {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--leaf-soft);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* Diagram */
+#tool-resp .resp-visual { display: grid; gap: 16px; }
+#tool-resp .resp-cell { inline-size: 100%; max-inline-size: 360px; block-size: auto; margin-inline: auto; }
+#tool-resp .resp-cell * { transition: fill 200ms var(--ease-out), stroke 200ms var(--ease-out), stroke-width 200ms var(--ease-out); }
+#tool-resp .resp-cyto { fill: var(--paper); stroke: var(--ink-2); stroke-width: 2; }
+#tool-resp .resp-nucleus { fill: var(--card); stroke: var(--line); stroke-width: 2; }
+#tool-resp .resp-outer { fill: var(--card); stroke: var(--ink-2); stroke-width: 2; }
+#tool-resp .resp-matrix { fill: var(--leaf-soft); stroke: var(--ink-2); stroke-width: 1.5; }
+#tool-resp .resp-inner { fill: none; stroke: var(--ink-2); stroke-width: 1.5; stroke-linecap: round; }
+#tool-resp .resp-cell[data-stage="1"] .resp-cyto { fill: var(--coral-soft); stroke: var(--coral); stroke-width: 3; }
+#tool-resp .resp-cell[data-stage="2"] .resp-matrix { fill: var(--coral-soft); stroke: var(--coral); stroke-width: 2.5; }
+#tool-resp .resp-cell[data-stage="3"] .resp-matrix,
+#tool-resp .resp-cell[data-stage="3"] .resp-inner { stroke: var(--coral); stroke-width: 3.5; }
+
+/* ATP counter + token strip */
+#tool-resp .resp-counter { display: grid; gap: 6px; justify-items: center; text-align: center; }
+#tool-resp .resp-count { font-size: 2.6rem; font-weight: 700; line-height: 1; color: var(--leaf); }
+#tool-resp .resp-unit { font-size: 1.1rem; font-weight: 600; }
+#tool-resp .resp-count-label { font-size: .8rem; font-weight: 500; color: var(--ink-2); }
+#tool-resp .resp-tokens {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 8px 12px;
+  margin-block-start: 6px;
+  max-inline-size: 340px;
+}
+#tool-resp .resp-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+#tool-resp .resp-group:last-child { max-inline-size: 290px; }
+#tool-resp .resp-token {
+  inline-size: 12px; block-size: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: transparent;
+  transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), scale 200ms var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+#tool-resp .resp-token.on { background: var(--sun); border-color: var(--sun); }
+@media (prefers-reduced-motion: no-preference) {
+  #tool-resp .resp-token:not(.on) { scale: .7; }
+}
+
+/* Controls */
+#tool-resp .resp-controls { display: flex; gap: 12px; }
+#tool-resp .resp-btn {
+  flex: 1;
+  min-block-size: 48px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding-inline: 18px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--leaf);
+  background: var(--card);
+  color: var(--leaf);
+  font-weight: 600;
+  cursor: pointer;
+  transition: scale 120ms var(--ease-out), background-color 150ms var(--ease-out), opacity 150ms var(--ease-out);
+}
+#tool-resp .resp-next { background: var(--leaf); color: var(--card); }
+#tool-resp .resp-next.resp-restart { background: var(--coral-soft); border-color: var(--coral); color: var(--ink); }
+#tool-resp .resp-btn[aria-disabled="true"] { opacity: .4; cursor: default; }
+#tool-resp .resp-btn:not([aria-disabled="true"]):active { scale: .97; }
+#tool-resp .resp-arrow { inline-size: 18px; block-size: 18px; flex: none; }
+#tool-resp .resp-arrow-back { scale: -1 1; }
+:root[dir="rtl"] #tool-resp .resp-arrow { scale: -1 1; }
+:root[dir="rtl"] #tool-resp .resp-arrow-back { scale: 1 1; }
+
+@media (hover: hover) and (pointer: fine) {
+  #tool-resp .resp-dot:hover:not([aria-current]) { border-color: var(--leaf); color: var(--leaf); }
+  #tool-resp .resp-back:not([aria-disabled="true"]):hover { background: var(--leaf-soft); }
+}
+
+/* Overall equation: always LTR */
+#tool-resp .resp-eq {
+  padding: 12px 16px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  text-align: center;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#tool-resp .resp-eq sub { font-size: .7em; line-height: 0; }
+
+/* ---------- Part B: comparison table ---------- */
+#tool-resp .resp-table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: start;
+}
+#tool-resp .resp-table caption {
+  caption-side: top;
+  text-align: start;
+  font-size: 1.2rem; font-weight: 600; line-height: 1.4;
+  margin-block-end: 12px;
+}
+#tool-resp .resp-table th,
+#tool-resp .resp-table td {
+  padding: 10px 12px;
+  text-align: start;
+  vertical-align: top;
+  border-block-end: 1px solid var(--line);
+}
+#tool-resp .resp-table thead th { font-size: .9rem; color: var(--ink); background: var(--leaf-soft); }
+#tool-resp .resp-table thead th:nth-child(3) { background: var(--coral-soft); }
+#tool-resp .resp-table thead th:first-child { background: var(--paper); color: var(--ink-2); border-start-start-radius: 10px; }
+#tool-resp .resp-table thead th:last-child { border-start-end-radius: 10px; }
+#tool-resp .resp-table tbody th { font-weight: 600; color: var(--ink-2); inline-size: 26%; }
+#tool-resp .resp-cell-label { display: none; }
+
+/* Narrow: each row becomes a small card with its own column labels. */
+@container resp (width < 520px) {
+  #tool-resp .resp-table,
+  #tool-resp .resp-table caption,
+  #tool-resp .resp-table tbody,
+  #tool-resp .resp-table tr,
+  #tool-resp .resp-table th,
+  #tool-resp .resp-table td { display: block; }
+  #tool-resp .resp-table thead { display: none; }
+  #tool-resp .resp-table tbody { display: grid; gap: 12px; }
+  #tool-resp .resp-table tr { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  #tool-resp .resp-table tbody th { inline-size: auto; background: var(--paper); color: var(--ink); }
+  #tool-resp .resp-table td:last-child { border-block-end: 0; }
+  #tool-resp .resp-cell-label {
+    display: block;
+    font-size: .8rem; font-weight: 600;
+    color: var(--leaf);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #tool-resp *, #tool-resp *::before { transition: none !important; }
+}
