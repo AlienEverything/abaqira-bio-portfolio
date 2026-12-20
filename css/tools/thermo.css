@@ -1,1 +1,208 @@
 /* Styles for #tool-thermo. Scope every selector under #tool-thermo. */
+#tool-thermo {
+  --th-cold: #3f7fb3; /* only local colour: tokens have no "cold" blue */
+  --th-p: .4;
+  --th-fill: .45;
+  --th-col: var(--leaf);
+  --th-ease: cubic-bezier(.2, .7, .2, 1);
+  display: grid;
+  gap: 28px;
+}
+
+#tool-thermo .th-subhead,
+#tool-thermo .th-label,
+#tool-thermo .th-status-label,
+#tool-thermo .th-fact-tag {
+  font-size: .8rem;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+#tool-thermo .th-subhead { margin: 0 0 10px; }
+html[lang="en"] #tool-thermo :is(.th-subhead, .th-label, .th-status-label, .th-fact-tag) { letter-spacing: .02em; }
+
+/* ---------- Gauge + controls ---------- */
+#tool-thermo .th-main {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 4vw, 40px);
+}
+#tool-thermo .th-gauge { direction: ltr; } /* tick numbers sit to the right of the tube in both languages */
+#tool-thermo .th-svg { inline-size: clamp(72px, 18vw, 104px); block-size: auto; overflow: visible; }
+#tool-thermo .th-tube { fill: var(--card); stroke: var(--line); stroke-width: 2; }
+#tool-thermo .th-band { fill: var(--leaf-soft); }
+#tool-thermo .th-liquid {
+  fill: var(--th-col);
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transform: scaleY(var(--th-fill));
+}
+#tool-thermo .th-bulb { fill: var(--th-col); }
+#tool-thermo .th-ticks line { stroke: var(--ink-2); stroke-width: 1.5; }
+#tool-thermo .th-ticks text {
+  fill: var(--ink-2);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+#tool-thermo .th-controls { display: grid; gap: 6px; min-inline-size: 0; max-inline-size: 560px; }
+#tool-thermo .th-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  line-height: 1.1;
+}
+#tool-thermo .th-num {
+  font-size: clamp(2.8rem, 10vw, 4.2rem);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--th-col);
+}
+#tool-thermo .th-unit { font-size: 1.3rem; font-weight: 500; color: var(--ink-2); }
+
+/* Native range, restyled (track fill follows --th-p). */
+#tool-thermo .th-range {
+  --dir: to right;
+  appearance: none;
+  inline-size: 100%;
+  block-size: 44px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+#tool-thermo .th-range:dir(rtl) { --dir: to left; }
+#tool-thermo .th-range::-webkit-slider-runnable-track {
+  block-size: 8px;
+  border-radius: 999px;
+  background: linear-gradient(var(--dir), var(--th-col) calc(var(--th-p) * 100%), var(--line) calc(var(--th-p) * 100%));
+}
+#tool-thermo .th-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: 26px;
+  block-size: 26px;
+  margin-block-start: -9px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 3px solid var(--th-col);
+  box-shadow: 0 1px 4px rgb(28 42 34 / .25);
+}
+#tool-thermo .th-range::-moz-range-track { block-size: 8px; border-radius: 999px; background: var(--line); }
+#tool-thermo .th-range::-moz-range-progress { block-size: 8px; border-radius: 999px; background: var(--th-col); }
+#tool-thermo .th-range::-moz-range-thumb {
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 3px solid var(--th-col);
+  box-shadow: 0 1px 4px rgb(28 42 34 / .25);
+}
+#tool-thermo .th-range:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; border-radius: 8px; }
+
+#tool-thermo .th-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: .8rem;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  margin-block-start: -6px;
+}
+
+#tool-thermo .th-status { display: flex; align-items: center; gap: 8px; margin-block-start: 4px; }
+#tool-thermo .th-chip {
+  display: inline-block;
+  padding: 2px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  background: var(--leaf-soft);
+  color: var(--leaf);
+}
+#tool-thermo .th-status[data-state="low"] .th-chip { background: color-mix(in oklab, var(--th-cold) 14%, var(--card)); color: color-mix(in oklab, var(--th-cold) 75%, var(--ink)); }
+#tool-thermo .th-status[data-state="high"] .th-chip { background: var(--coral-soft); color: color-mix(in oklab, var(--coral) 65%, var(--ink)); }
+
+/* ---------- Response cards ---------- */
+#tool-thermo .th-cards {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+}
+#tool-thermo .th-cards[hidden] { display: none; }
+#tool-thermo .th-card {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  border-inline-start: 4px solid var(--th-col);
+}
+#tool-thermo .th-card h4 { font-size: 1rem; font-weight: 600; line-height: 1.4; }
+#tool-thermo .th-card p { font-size: .92rem; color: var(--ink-2); line-height: 1.6; }
+#tool-thermo .th-ico {
+  flex: none;
+  inline-size: 32px;
+  block-size: 32px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--card);
+  fill: none;
+  stroke: var(--th-col);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Feedback loop strip ---------- */
+#tool-thermo .th-steps {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 4px;
+}
+#tool-thermo .th-step { display: flex; align-items: center; gap: 4px; }
+#tool-thermo .th-step-box {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: .92rem;
+  white-space: nowrap;
+}
+#tool-thermo .th-step:last-child .th-step-box { background: var(--leaf-soft); border-color: transparent; color: var(--leaf); font-weight: 600; }
+#tool-thermo .th-arrow {
+  inline-size: 18px;
+  block-size: 18px;
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#tool-thermo .th-arrow:dir(rtl) { transform: scaleX(-1); }
+
+/* ---------- Camel fact ---------- */
+#tool-thermo .th-fact {
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: color-mix(in oklab, var(--sun) 16%, var(--card));
+  border-inline-start: 4px solid var(--sun);
+}
+#tool-thermo .th-fact-tag { color: var(--ink); font-weight: 600; margin-block-end: 2px; }
+#tool-thermo .th-fact p:last-child { text-wrap: pretty; }
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  #tool-thermo .th-liquid { transition: transform 180ms var(--th-ease), fill 240ms ease; }
+  #tool-thermo .th-bulb,
+  #tool-thermo .th-num,
+  #tool-thermo .th-chip { transition: fill 240ms ease, color 240ms ease, background-color 240ms ease; }
+  #tool-thermo .th-cards:not([hidden]) { animation: th-in 220ms var(--th-ease); }
+  @keyframes th-in { from { opacity: 0; transform: translateY(6px); } }
+}
+
+@media (max-width: 420px) {
+  #tool-thermo .th-main { gap: 14px; }
+}

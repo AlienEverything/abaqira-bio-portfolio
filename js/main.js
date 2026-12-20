@@ -41,6 +41,13 @@ const spy = new IntersectionObserver(
   },
   { rootMargin: '-45% 0px -50% 0px' },
 );
+// Switching dir resets the nav's scroll position: bring the active pill back into view.
+document.addEventListener('langchange', () => {
+  const id = current?.hash.slice(1);
+  current = null;
+  if (id) setCurrent(id);
+});
+
 // Hero and contents clear the highlight; topic sections set it.
 document.querySelectorAll('.hero, .contents, .topic, .references').forEach((s) => spy.observe(s));
 

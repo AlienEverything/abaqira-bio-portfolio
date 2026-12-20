@@ -3,8 +3,8 @@
 Static site: HTML + CSS + vanilla ES modules, no build step. Hosted on GitHub Pages from `main` / root.
 
 ## Run
-- Serve locally: `python -m http.server 8080` in this folder, open http://localhost:8080 (ES modules need http, not file://).
-- Decoder self-test: http://localhost:8080/?test (see console).
+- Serve locally: `npx http-server -p 8080 -c-1` in this folder (no `python` on PATH here), open http://localhost:8080 (ES modules need http, not file://).
+- Self-tests (decoder, photo): http://localhost:8080/?test (see console).
 
 ## Conventions
 - Arabic is default (`lang="ar" dir="rtl"`). Every visible string exists in both languages: inline `<span lang="ar">` + `<span lang="en">` for static text; `t({ar, en})` from `js/i18n.js` for JS text, re-rendered in `onLangChange`.
