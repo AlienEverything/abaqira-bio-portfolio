@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ملف إنجاز الأحياء — العباقرة</title>
+  <script>
+    // Apply saved language before first paint (no flash). Keep in sync with js/i18n.js.
+    document.documentElement.classList.add('js');
+    try {
+      if (localStorage.getItem('lang') === 'en') {
+        document.documentElement.lang = 'en';
+        document.documentElement.dir = 'ltr';
+        document.title = 'Biology Portfolio — Al-Abaqira';
+      }
+    } catch (e) {}
+  </script>
+  <meta name="description" content="ملف إنجاز مادة الأحياء لمجموعة العباقرة — Biology achievement portfolio by Al-Abaqira.">
+  <meta name="theme-color" content="#f5f1e6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200..700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tools/organelles.css">
+  <link rel="stylesheet" href="css/tools/photo.css">
+  <link rel="stylesheet" href="css/tools/resp.css">
+  <link rel="stylesheet" href="css/tools/decoder.css">
+  <link rel="stylesheet" href="css/tools/thermo.css">
+  <link rel="stylesheet" href="css/tools/hormones.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main"><span lang="ar">تخطَّ إلى المحتوى</span><span lang="en">Skip to content</span></a>
+
+  <header class="topbar">
+    <div class="topbar-row">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c4.6 0 8.5 3.4 8.5 8.6 0 5-3.7 9.4-8.7 9.4C7 21 3.5 17.4 3.5 12.4 3.5 7 7.3 3 12 3z"/><circle cx="12.6" cy="11.4" r="3.2"/></svg>
+        <span lang="ar">العباقرة</span><span lang="en">Al-Abaqira</span>
+      </a>
+      <button class="lang-toggle" type="button" aria-label="Switch to English">EN</button>
+    </div>
+    <nav class="secnav" aria-labelledby="secnav-label">
+      <span class="visually-hidden" id="secnav-label"><span lang="ar">أقسام الملف</span><span lang="en">Portfolio sections</span></span>
+      <ol class="secnav-list"><li><a href="#s1"><span class="pill-num">01</span><span lang="ar">العضيات</span><span lang="en">Organelles</span></a></li><li><a href="#s2"><span class="pill-num">02</span><span lang="ar">النماذج</span><span lang="en">Models</span></a></li><li><a href="#s3"><span class="pill-num">03</span><span lang="ar">البناء الضوئي</span><span lang="en">Photosynthesis</span></a></li><li><a href="#s4"><span class="pill-num">04</span><span lang="ar">التنفس</span><span lang="en">Respiration</span></a></li><li><a href="#s5"><span class="pill-num">05</span><span lang="ar">المنتجات</span><span lang="en">Products</span></a></li><li><a href="#s6"><span class="pill-num">06</span><span lang="ar">الوقود الحيوي</span><span lang="en">Biofuel</span></a></li><li><a href="#s7"><span class="pill-num">07</span><span lang="ar">الحرارة</span><span lang="en">Temperature</span></a></li><li><a href="#s8"><span class="pill-num">08</span><span lang="ar">الهرمونات</span><span lang="en">Hormones</span></a></li></ol>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <svg class="hero-cell" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+        <path class="cell-membrane" d="M200 28c62 2 118 30 146 86 26 52 22 118-8 166-30 48-86 86-146 88-58 2-112-28-142-76C20 244 16 176 42 122 70 64 136 26 200 28z"/>
+        <path class="cell-er" d="M120 250c18-14 34 8 52-6s30 10 48-2"/>
+        <path class="cell-er" d="M112 272c20-12 36 10 56-4s32 10 52-2"/>
+        <circle class="cell-nucleus" cx="214" cy="176" r="58"/>
+        <circle class="cell-nucleolus" cx="228" cy="164" r="16"/>
+        <ellipse class="cell-mito" cx="292" cy="262" rx="30" ry="14" transform="rotate(-28 292 262)"/>
+        <ellipse class="cell-mito" cx="118" cy="152" rx="26" ry="12" transform="rotate(34 118 152)"/>
+        <circle class="cell-dot" cx="160" cy="110" r="4"/><circle class="cell-dot" cx="300" cy="140" r="4"/>
+        <circle class="cell-dot" cx="250" cy="300" r="4"/><circle class="cell-dot" cx="90" cy="220" r="4"/>
+      </svg>
+      <p class="hero-eyebrow"><span lang="ar">ملف إنجاز · الأحياء · 2026</span><span lang="en">Achievement Portfolio · Biology · 2026</span></p>
+      <h1 class="hero-title" id="hero-title"><span lang="ar">العباقرة</span><span lang="en">Al-Abaqira</span></h1>
+      <p class="hero-sub"><span lang="ar">عام كامل من الأحياء في ملف واحد: ثمانية موضوعات، أدوات تفاعلية، وأنشطة إثرائية.</span><span lang="en">A year of biology in one portfolio: eight topics, interactive tools and enrichment activities.</span></p>
+      <h2 class="visually-hidden"><span lang="ar">أعضاء المجموعة</span><span lang="en">Group members</span></h2>
+      <ul class="members"><li class="specimen"><span class="specimen-idx">01</span><span class="specimen-name"><span lang="ar">حسن الشخص</span><span lang="en">Hassan Al-Shakhs</span></span></li><li class="specimen"><span class="specimen-idx">02</span><span class="specimen-name"><span lang="ar">علي الغانم</span><span lang="en">Ali Al-Ghanim</span></span></li><li class="specimen"><span class="specimen-idx">03</span><span class="specimen-name"><span lang="ar">جواد الحسن</span><span lang="en">Jawad Al-Hassan</span></span></li><li class="specimen"><span class="specimen-idx">04</span><span class="specimen-name"><span lang="ar">محمد الحسن</span><span lang="en">Mohammed Al-Hassan</span></span></li><li class="specimen"><span class="specimen-idx">05</span><span class="specimen-name"><span lang="ar">محمد العيسى</span><span lang="en">Mohammed Al-Essa</span></span></li><li class="specimen"><span class="specimen-idx">06</span><span class="specimen-name"><span lang="ar">علي المبارك</span><span lang="en">Ali Al-Mubarak</span></span></li></ul>
+    </section>
+
+    <section class="contents reveal" aria-labelledby="contents-title">
+      <h2 class="block-title" id="contents-title"><span lang="ar">المحتويات</span><span lang="en">Contents</span></h2>
+      <ol class="toc"><li><a class="toc-card" href="#s1"><span class="toc-num" aria-hidden="true">01</span><span class="toc-title"><span lang="ar">العضيات الخلوية</span><span lang="en">Cell organelles</span></span><span class="toc-desc"><span lang="ar">خلية تفاعلية: اضغط أي عضية لتعرف وظيفتها</span><span lang="en">Interactive cell: tap any organelle to see its job</span></span></a></li><li><a class="toc-card" href="#s2"><span class="toc-num" aria-hidden="true">02</span><span class="toc-title"><span lang="ar">عمل نماذج الخلايا</span><span lang="en">Making cell models</span></span><span class="toc-desc"><span lang="ar">صور النموذج، المواد، وخطوات البناء</span><span lang="en">Model photos, materials and build steps</span></span></a></li><li><a class="toc-card" href="#s3"><span class="toc-num" aria-hidden="true">03</span><span class="toc-title"><span lang="ar">عملية البناء الضوئي</span><span lang="en">Photosynthesis</span></span><span class="toc-desc"><span lang="ar">غيّر الضوء وCO₂ والحرارة وشاهد المعدّل</span><span lang="en">Change light, CO₂ and temperature, watch the rate</span></span></a></li><li><a class="toc-card" href="#s4"><span class="toc-num" aria-hidden="true">04</span><span class="toc-title"><span lang="ar">التنفس الخلوي</span><span lang="en">Cellular respiration</span></span><span class="toc-desc"><span lang="ar">تتبّع ATP عبر المراحل الثلاث</span><span lang="en">Follow ATP through the three stages</span></span></a></li><li><a class="toc-card" href="#s5"><span class="toc-num" aria-hidden="true">05</span><span class="toc-title"><span lang="ar">المنتجات الخلوية</span><span lang="en">Cellular products</span></span><span class="toc-desc"><span lang="ar">حوّل DNA إلى mRNA ثم إلى أحماض أمينية</span><span lang="en">Decode DNA into mRNA, then amino acids</span></span></a></li><li><a class="toc-card" href="#s6"><span class="toc-num" aria-hidden="true">06</span><span class="toc-title"><span lang="ar">الوقود الحيوي</span><span lang="en">Biofuel</span></span><span class="toc-desc"><span lang="ar">معادلة التخمير، المزايا والعيوب</span><span lang="en">Fermentation, pros and cons</span></span></a></li><li><a class="toc-card" href="#s7"><span class="toc-num" aria-hidden="true">07</span><span class="toc-title"><span lang="ar">تنظيم الحرارة</span><span lang="en">Thermoregulation</span></span><span class="toc-desc"><span lang="ar">حرّك الحرارة وشاهد استجابة الجسم</span><span lang="en">Move the temperature, see the body respond</span></span></a></li><li><a class="toc-card" href="#s8"><span class="toc-num" aria-hidden="true">08</span><span class="toc-title"><span lang="ar">الهرمونات</span><span lang="en">Hormones</span></span><span class="toc-desc"><span lang="ar">خريطة الغدد ومحاكي سكر الدم</span><span lang="en">Gland map and blood-sugar simulator</span></span></a></li></ol>
+    </section>
+
+    <section class="topic reveal" id="s1" aria-labelledby="s1-title">
+      <header class="topic-head">
+        <span class="topic-num" aria-hidden="true">01</span>
+        <div class="topic-text">
+          <h2 id="s1-title"><span lang="ar">العضيات الخلوية</span><span lang="en">Cell organelles</span></h2>
+          <p class="topic-intro"><span lang="ar">لكل عضية داخل الخلية وظيفة محددة، من النواة التي تحمل المادة الوراثية إلى الميتوكوندريا التي تطلق الطاقة.</span><span lang="en">Every organelle has its own job, from the nucleus that holds the DNA to the mitochondria that release energy.</span></p>
+        </div>
+      </header>
+      <div class="tool" id="tool-organelles">
+        <p class="tool-fallback"><span lang="ar">فعّل JavaScript لاستخدام الأداة</span><span lang="en">Enable JavaScript to use this tool</span></p>
+      </div>
+      <div class="learned">
+        <h3><span lang="ar">ماذا تعلمنا؟</span><span lang="en">What we learned</span></h3>
+        <p class="tba"><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></p>
+      </div>
+      <div class="enrich">
+        <h3 class="enrich-badge"><span lang="ar">نشاط إثرائي من مناهج موهبة</span><span lang="en">Enrichment activity from Mawhiba curriculum</span></h3>
+        <dl class="enrich-grid">
+          <div class="field"><dt><span lang="ar">العنوان</span><span lang="en">Title</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">الهدف</span><span lang="en">Goal</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">الأدوات</span><span lang="en">Materials</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">الخطوات</span><span lang="en">Steps</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field field--wide"><dt><span lang="ar">النتائج والصور</span><span lang="en">Results & photos</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span><figure class="photo-slot"><div class="photo-frame"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.4-2h5.8l1.4 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg><span class="photo-label"><span lang="ar">صورة</span><span lang="en">Photo</span></span></div></figure></dd></div><div class="field"><dt><span lang="ar">الاستنتاج</span><span lang="en">Conclusion</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">ربط بالحياة</span><span lang="en">Real-life link</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="topic reveal" id="s2" aria-labelledby="s2-title">
+      <header class="topic-head">
+        <span class="topic-num" aria-hidden="true">02</span>
+        <div class="topic-text">
+          <h2 id="s2-title"><span lang="ar">عمل نماذج الخلايا</span><span lang="en">Making cell models</span></h2>
+          <p class="topic-intro"><span lang="ar">يحوّل نموذج الخلية الرسم المسطّح إلى مجسّم نرى فيه موقع كل عضية وحجمها.</span><span lang="en">A cell model turns a flat diagram into a 3D object that shows where each organelle sits and how big it is.</span></p>
+        </div>
+      </header>
+      <div class="panel static">
+        <div class="photo-row"><figure class="photo-slot"><div class="photo-frame"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.4-2h5.8l1.4 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg><span class="photo-label"><span lang="ar">صورة</span><span lang="en">Photo</span></span></div><figcaption><span lang="ar">النموذج النهائي</span><span lang="en">Final model</span></figcaption></figure><figure class="photo-slot"><div class="photo-frame"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.4-2h5.8l1.4 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg><span class="photo-label"><span lang="ar">صورة</span><span lang="en">Photo</span></span></div><figcaption><span lang="ar">أثناء البناء</span><span lang="en">During the build</span></figcaption></figure><figure class="photo-slot"><div class="photo-frame"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.4-2h5.8l1.4 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg><span class="photo-label"><span lang="ar">صورة</span><span lang="en">Photo</span></span></div><figcaption><span lang="ar">مقارنة بصورة مجهرية</span><span lang="en">Compared with a micrograph</span></figcaption></figure></div>
+        <div class="table-wrap">
+          <table class="materials">
+            <caption><span lang="ar">مواد النموذج</span><span lang="en">Model materials</span></caption>
+            <thead><tr><th scope="col"><span lang="ar">المادة</span><span lang="en">Material</span></th><th scope="col"><span lang="ar">تمثّل</span><span lang="en">Represents</span></th><th scope="col"><span lang="ar">الكمية</span><span lang="en">Quantity</span></th></tr></thead>
+            <tbody><tr><td><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></td><td><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></td><td><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></td></tr><tr><td><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></td><td><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></td><td><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></td></tr><tr><td><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></td><td><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></td><td><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></td></tr><tr><td><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></td><td><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></td><td><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></td></tr></tbody>
+          </table>
+        </div>
+        <h3><span lang="ar">خطوات البناء</span><span lang="en">Build steps</span></h3>
+        <ol class="steps"><li><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></li><li><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></li><li><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></li><li><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></li></ol>
+      </div>
+      <div class="learned">
+        <h3><span lang="ar">ماذا تعلمنا؟</span><span lang="en">What we learned</span></h3>
+        <p class="tba"><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></p>
+      </div>
+      <div class="enrich">
+        <h3 class="enrich-badge"><span lang="ar">نشاط إثرائي من مناهج موهبة</span><span lang="en">Enrichment activity from Mawhiba curriculum</span></h3>
+        <dl class="enrich-grid">
+          <div class="field"><dt><span lang="ar">العنوان</span><span lang="en">Title</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">الهدف</span><span lang="en">Goal</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">الأدوات</span><span lang="en">Materials</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">الخطوات</span><span lang="en">Steps</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field field--wide"><dt><span lang="ar">النتائج والصور</span><span lang="en">Results & photos</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span><figure class="photo-slot"><div class="photo-frame"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.4-2h5.8l1.4 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg><span class="photo-label"><span lang="ar">صورة</span><span lang="en">Photo</span></span></div></figure></dd></div><div class="field"><dt><span lang="ar">الاستنتاج</span><span lang="en">Conclusion</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">ربط بالحياة</span><span lang="en">Real-life link</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="topic reveal" id="s3" aria-labelledby="s3-title">
+      <header class="topic-head">
+        <span class="topic-num" aria-hidden="true">03</span>
+        <div class="topic-text">
+          <h2 id="s3-title"><span lang="ar">عملية البناء الضوئي</span><span lang="en">Photosynthesis</span></h2>
+          <p class="topic-intro"><span lang="ar">تحوّل النباتات طاقة الضوء إلى طاقة كيميائية تُخزَّن في الجلوكوز، مستخدمةً ثاني أكسيد الكربون والماء ومطلقةً الأكسجين.</span><span lang="en">Plants turn light energy into chemical energy stored in glucose, using carbon dioxide and water and giving off oxygen.</span></p>
+        </div>
+      </header>
+      <div class="tool" id="tool-photo">
+        <p class="tool-fallback"><span lang="ar">فعّل JavaScript لاستخدام الأداة</span><span lang="en">Enable JavaScript to use this tool</span></p>
+      </div>
+      <div class="learned">
+        <h3><span lang="ar">ماذا تعلمنا؟</span><span lang="en">What we learned</span></h3>
+        <p class="tba"><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></p>
+      </div>
+      <div class="enrich">
+        <h3 class="enrich-badge"><span lang="ar">نشاط إثرائي من مناهج موهبة</span><span lang="en">Enrichment activity from Mawhiba curriculum</span></h3>
+        <dl class="enrich-grid">
+          <div class="field"><dt><span lang="ar">العنوان</span><span lang="en">Title</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">الهدف</span><span lang="en">Goal</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">الأدوات</span><span lang="en">Materials</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">الخطوات</span><span lang="en">Steps</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field field--wide"><dt><span lang="ar">النتائج والصور</span><span lang="en">Results & photos</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span><figure class="photo-slot"><div class="photo-frame"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.4-2h5.8l1.4 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg><span class="photo-label"><span lang="ar">صورة</span><span lang="en">Photo</span></span></div></figure></dd></div><div class="field"><dt><span lang="ar">الاستنتاج</span><span lang="en">Conclusion</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">ربط بالحياة</span><span lang="en">Real-life link</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="topic reveal" id="s4" aria-labelledby="s4-title">
+      <header class="topic-head">
+        <span class="topic-num" aria-hidden="true">04</span>
+        <div class="topic-text">
+          <h2 id="s4-title"><span lang="ar">التنفس الخلوي</span><span lang="en">Cellular respiration</span></h2>
+          <p class="topic-intro"><span lang="ar">تفكّك الخلايا الجلوكوز خطوة بخطوة لتطلق طاقته على شكل ATP، وقود كل نشاط حيوي.</span><span lang="en">Cells break glucose down step by step to release its energy as ATP, the fuel for every life process.</span></p>
+        </div>
+      </header>
+      <div class="tool" id="tool-resp">
+        <p class="tool-fallback"><span lang="ar">فعّل JavaScript لاستخدام الأداة</span><span lang="en">Enable JavaScript to use this tool</span></p>
+      </div>
+      <div class="learned">
+        <h3><span lang="ar">ماذا تعلمنا؟</span><span lang="en">What we learned</span></h3>
+        <p class="tba"><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></p>
+      </div>
+      <div class="enrich">
+        <h3 class="enrich-badge"><span lang="ar">نشاط إثرائي من مناهج موهبة</span><span lang="en">Enrichment activity from Mawhiba curriculum</span></h3>
+        <dl class="enrich-grid">
+          <div class="field"><dt><span lang="ar">العنوان</span><span lang="en">Title</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">الهدف</span><span lang="en">Goal</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">الأدوات</span><span lang="en">Materials</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">الخطوات</span><span lang="en">Steps</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field field--wide"><dt><span lang="ar">النتائج والصور</span><span lang="en">Results & photos</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span><figure class="photo-slot"><div class="photo-frame"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.4-2h5.8l1.4 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg><span class="photo-label"><span lang="ar">صورة</span><span lang="en">Photo</span></span></div></figure></dd></div><div class="field"><dt><span lang="ar">الاستنتاج</span><span lang="en">Conclusion</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">ربط بالحياة</span><span lang="en">Real-life link</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="topic reveal" id="s5" aria-labelledby="s5-title">
+      <header class="topic-head">
+        <span class="topic-num" aria-hidden="true">05</span>
+        <div class="topic-text">
+          <h2 id="s5-title"><span lang="ar">المنتجات الخلوية</span><span lang="en">Cellular products</span></h2>
+          <p class="topic-intro"><span lang="ar">تحمل الجينات في DNA تعليمات بناء البروتينات: تُنسخ إلى mRNA ثم تُترجم إلى سلسلة من الأحماض الأمينية.</span><span lang="en">Genes in DNA carry the instructions for proteins: they are transcribed into mRNA, then translated into a chain of amino acids.</span></p>
+        </div>
+      </header>
+      <div class="tool" id="tool-decoder">
+        <p class="tool-fallback"><span lang="ar">فعّل JavaScript لاستخدام الأداة</span><span lang="en">Enable JavaScript to use this tool</span></p>
+      </div>
+      <div class="learned">
+        <h3><span lang="ar">ماذا تعلمنا؟</span><span lang="en">What we learned</span></h3>
+        <p class="tba"><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></p>
+      </div>
+      <div class="enrich">
+        <h3 class="enrich-badge"><span lang="ar">نشاط إثرائي من مناهج موهبة</span><span lang="en">Enrichment activity from Mawhiba curriculum</span></h3>
+        <dl class="enrich-grid">
+          <div class="field"><dt><span lang="ar">العنوان</span><span lang="en">Title</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">الهدف</span><span lang="en">Goal</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">الأدوات</span><span lang="en">Materials</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">الخطوات</span><span lang="en">Steps</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field field--wide"><dt><span lang="ar">النتائج والصور</span><span lang="en">Results & photos</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span><figure class="photo-slot"><div class="photo-frame"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.4-2h5.8l1.4 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg><span class="photo-label"><span lang="ar">صورة</span><span lang="en">Photo</span></span></div></figure></dd></div><div class="field"><dt><span lang="ar">الاستنتاج</span><span lang="en">Conclusion</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">ربط بالحياة</span><span lang="en">Real-life link</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="topic reveal" id="s6" aria-labelledby="s6-title">
+      <header class="topic-head">
+        <span class="topic-num" aria-hidden="true">06</span>
+        <div class="topic-text">
+          <h2 id="s6-title"><span lang="ar">الوقود الحيوي</span><span lang="en">Biofuel</span></h2>
+          <p class="topic-intro"><span lang="ar">الوقود الحيوي طاقة من مادة حيّة حديثة، مثل الإيثانول الذي تنتجه الخميرة عند تخمير السكر.</span><span lang="en">Biofuel is energy from recently living matter, such as the ethanol yeast makes when it ferments sugar.</span></p>
+        </div>
+      </header>
+      <div class="panel static">
+        <figure class="equation-figure">
+          <div class="equation" dir="ltr">
+            <span class="chem">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></span>
+            <span class="eq-arrow"><span class="eq-over"><span lang="ar">خميرة</span><span lang="en">yeast</span></span><span class="eq-line" aria-hidden="true"></span></span>
+            <span class="chem">2C<sub>2</sub>H<sub>5</sub>OH <span class="eq-plus">+</span> 2CO<sub>2</sub></span>
+          </div>
+          <figcaption><span lang="ar">التخمير: الجلوكوز ← إيثانول + ثاني أكسيد الكربون</span><span lang="en">Fermentation: glucose → ethanol + carbon dioxide</span></figcaption>
+        </figure>
+        <div class="pros-cons">
+          <div>
+            <h3 class="pc-title pc-title--pro"><span lang="ar">المزايا</span><span lang="en">Pros</span></h3>
+            <ul class="pc-list"><li class="pc-card pc-card--pro"><h4><span lang="ar">متجدد</span><span lang="en">Renewable</span></h4><p><span lang="ar">نزرع المحاصيل من جديد كل موسم، بخلاف النفط الذي ينفد.</span><span lang="en">Crops grow back every season, unlike oil, which runs out.</span></p></li><li class="pc-card pc-card--pro"><h4><span lang="ar">يعيد استخدام المخلفات</span><span lang="en">Reuses waste</span></h4><p><span lang="ar">يمكن صنعه من زيت الطهي المستعمل وبقايا المحاصيل.</span><span lang="en">It can be made from used cooking oil and crop leftovers.</span></p></li><li class="pc-card pc-card--pro"><h4><span lang="ar">كربون صافٍ أقل</span><span lang="en">Lower net CO₂</span></h4><p><span lang="ar">تمتص النباتات CO₂ أثناء نموها، فيقل صافي الانبعاثات مقارنةً بالوقود الأحفوري.</span><span lang="en">Plants absorb CO₂ as they grow, so net emissions are lower than fossil fuels.</span></p></li></ul>
+          </div>
+          <div>
+            <h3 class="pc-title pc-title--con"><span lang="ar">العيوب</span><span lang="en">Cons</span></h3>
+            <ul class="pc-list"><li class="pc-card pc-card--con"><h4><span lang="ar">ينافس الغذاء</span><span lang="en">Competes with food</span></h4><p><span lang="ar">قد تنافس محاصيله محاصيل الغذاء على الأرض والماء.</span><span lang="en">Fuel crops can compete with food crops for land and water.</span></p></li><li class="pc-card pc-card--con"><h4><span lang="ar">طاقة أقل</span><span lang="en">Less energy</span></h4><p><span lang="ar">يعطي اللتر منه طاقة أقل من لتر البنزين.</span><span lang="en">A litre gives less energy than a litre of gasoline.</span></p></li><li class="pc-card pc-card--con"><h4><span lang="ar">يحتاج موارد</span><span lang="en">Needs resources</span></h4><p><span lang="ar">يحتاج أرضاً وماءً وطاقة للمعالجة.</span><span lang="en">It needs land, water and energy for processing.</span></p></li></ul>
+          </div>
+        </div>
+        <div class="vision-note">
+          <h3><span lang="ar">رؤية السعودية 2030</span><span lang="en">Saudi Vision 2030</span></h3>
+          <p><span lang="ar">تستهدف رؤية 2030 أن يأتي جزء كبير من كهرباء المملكة (نحو النصف) من مصادر متجددة بحلول عام 2030.</span><span lang="en">Vision 2030 aims for a large share of the Kingdom&rsquo;s electricity (about half) to come from renewable sources by 2030.</span></p>
+          <p class="tba"><span lang="ar">بحثنا:</span><span lang="en">Our research:</span> <span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></p>
+        </div>
+      </div>
+      <div class="learned">
+        <h3><span lang="ar">ماذا تعلمنا؟</span><span lang="en">What we learned</span></h3>
+        <p class="tba"><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></p>
+      </div>
+      <div class="enrich">
+        <h3 class="enrich-badge"><span lang="ar">نشاط إثرائي من مناهج موهبة</span><span lang="en">Enrichment activity from Mawhiba curriculum</span></h3>
+        <dl class="enrich-grid">
+          <div class="field"><dt><span lang="ar">العنوان</span><span lang="en">Title</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">الهدف</span><span lang="en">Goal</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">الأدوات</span><span lang="en">Materials</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">الخطوات</span><span lang="en">Steps</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field field--wide"><dt><span lang="ar">النتائج والصور</span><span lang="en">Results & photos</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span><figure class="photo-slot"><div class="photo-frame"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.4-2h5.8l1.4 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg><span class="photo-label"><span lang="ar">صورة</span><span lang="en">Photo</span></span></div></figure></dd></div><div class="field"><dt><span lang="ar">الاستنتاج</span><span lang="en">Conclusion</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">ربط بالحياة</span><span lang="en">Real-life link</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="topic reveal" id="s7" aria-labelledby="s7-title">
+      <header class="topic-head">
+        <span class="topic-num" aria-hidden="true">07</span>
+        <div class="topic-text">
+          <h2 id="s7-title"><span lang="ar">تنظيم الحرارة</span><span lang="en">Thermoregulation</span></h2>
+          <p class="topic-intro"><span lang="ar">يحافظ الجسم على حرارته قرب 37°م بالتغذية الراجعة السلبية التي يقودها تحت المهاد.</span><span lang="en">The body holds its temperature near 37 °C through negative feedback led by the hypothalamus.</span></p>
+        </div>
+      </header>
+      <div class="tool" id="tool-thermo">
+        <p class="tool-fallback"><span lang="ar">فعّل JavaScript لاستخدام الأداة</span><span lang="en">Enable JavaScript to use this tool</span></p>
+      </div>
+      <div class="learned">
+        <h3><span lang="ar">ماذا تعلمنا؟</span><span lang="en">What we learned</span></h3>
+        <p class="tba"><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></p>
+      </div>
+      <div class="enrich">
+        <h3 class="enrich-badge"><span lang="ar">نشاط إثرائي من مناهج موهبة</span><span lang="en">Enrichment activity from Mawhiba curriculum</span></h3>
+        <dl class="enrich-grid">
+          <div class="field"><dt><span lang="ar">العنوان</span><span lang="en">Title</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">الهدف</span><span lang="en">Goal</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">الأدوات</span><span lang="en">Materials</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">الخطوات</span><span lang="en">Steps</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field field--wide"><dt><span lang="ar">النتائج والصور</span><span lang="en">Results & photos</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span><figure class="photo-slot"><div class="photo-frame"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.4-2h5.8l1.4 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg><span class="photo-label"><span lang="ar">صورة</span><span lang="en">Photo</span></span></div></figure></dd></div><div class="field"><dt><span lang="ar">الاستنتاج</span><span lang="en">Conclusion</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">ربط بالحياة</span><span lang="en">Real-life link</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="topic reveal" id="s8" aria-labelledby="s8-title">
+      <header class="topic-head">
+        <span class="topic-num" aria-hidden="true">08</span>
+        <div class="topic-text">
+          <h2 id="s8-title"><span lang="ar">الهرمونات</span><span lang="en">Hormones</span></h2>
+          <p class="topic-intro"><span lang="ar">الهرمونات رسائل كيميائية تفرزها الغدد الصمّاء في الدم لتنظّم النمو والأيض ومستوى السكر.</span><span lang="en">Hormones are chemical messengers that endocrine glands release into the blood to control growth, metabolism and blood sugar.</span></p>
+        </div>
+      </header>
+      <div class="tool" id="tool-hormones">
+        <p class="tool-fallback"><span lang="ar">فعّل JavaScript لاستخدام الأداة</span><span lang="en">Enable JavaScript to use this tool</span></p>
+      </div>
+      <div class="learned">
+        <h3><span lang="ar">ماذا تعلمنا؟</span><span lang="en">What we learned</span></h3>
+        <p class="tba"><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></p>
+      </div>
+      <div class="enrich">
+        <h3 class="enrich-badge"><span lang="ar">نشاط إثرائي من مناهج موهبة</span><span lang="en">Enrichment activity from Mawhiba curriculum</span></h3>
+        <dl class="enrich-grid">
+          <div class="field"><dt><span lang="ar">العنوان</span><span lang="en">Title</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">الهدف</span><span lang="en">Goal</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">الأدوات</span><span lang="en">Materials</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">الخطوات</span><span lang="en">Steps</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field field--wide"><dt><span lang="ar">النتائج والصور</span><span lang="en">Results & photos</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span><figure class="photo-slot"><div class="photo-frame"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.4-2h5.8l1.4 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg><span class="photo-label"><span lang="ar">صورة</span><span lang="en">Photo</span></span></div></figure></dd></div><div class="field"><dt><span lang="ar">الاستنتاج</span><span lang="en">Conclusion</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div><div class="field"><dt><span lang="ar">ربط بالحياة</span><span lang="en">Real-life link</span></dt><dd><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="references reveal" aria-labelledby="refs-title">
+      <h2 class="block-title" id="refs-title"><span lang="ar">المراجع</span><span lang="en">References</span></h2>
+      <ol class="ref-list">
+        <li><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></li>
+        <li><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></li>
+        <li><span lang="ar">سيُضاف لاحقاً</span><span lang="en">To be added</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-name"><span lang="ar">العباقرة</span><span lang="en">Al-Abaqira</span></p>
+    <p><span lang="ar">مدرسة …</span><span lang="en">School …</span></p>
+    <p class="footer-year">2026</p>
+  </footer>
+</body>
+</html>
